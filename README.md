@@ -1,1 +1,3 @@
-# com.s8.io.bohr.neon
+# S8-core-bohr-atom
+
+The protocol description and main keywords defintions
