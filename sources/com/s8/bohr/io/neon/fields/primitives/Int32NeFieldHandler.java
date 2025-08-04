@@ -1,0 +1,82 @@
+package com.s8.bohr.io.neon.fields.primitives;
+
+import java.io.IOException;
+
+import com.s8.api.bytes.ByteInflow;
+import com.s8.api.bytes.ByteOutflow;
+import com.s8.bohr.atom.protocol.BOHR_Types;
+import com.s8.bohr.io.neon.core.BuildScope;
+import com.s8.bohr.io.neon.core.NeObjectTypeFieldsBlock;
+import com.s8.bohr.io.neon.fields.NeFieldHandler;
+import com.s8.bohr.io.neon.fields.NeFieldUpdate;
+
+
+/**
+ * 
+ *
+ * @author Pierre Convert
+ * Copyright (C) 2022, Pierre Convert. All rights reserved.
+ * 
+ */
+public class Int32NeFieldHandler extends PrimitiveNeFieldHandler {
+
+
+	public final static long SIGNATURE = BOHR_Types.INT32;
+
+	public @Override long getSignature() { return SIGNATURE; }
+
+
+
+	public Int32NeFieldHandler(NeObjectTypeFieldsBlock prototype, String name) {
+		super(prototype, name);
+	}
+
+
+	@Override
+	public void publishEncoding(ByteOutflow outflow) throws IOException {
+		outflow.putUInt8(BOHR_Types.INT32);
+	}
+
+
+	/**
+	 * 
+	 * @param values
+	 * @param value
+	 */
+	public NeFieldUpdate createUpdate(int value) {
+		return new Update(value);
+	}
+
+
+
+	/**
+	 * 
+	 * @author pierreconvert
+	 *
+	 */
+	public class Update extends PrimitiveNeFieldHandler.Update {
+
+		private int value;
+
+		public Update(int value) {
+			super();
+			this.value = value;
+		}
+
+
+		@Override
+		public void compose(ByteOutflow outflow) throws IOException {
+			outflow.putInt32(value);
+		}
+
+		@Override
+		public void parse(ByteInflow inflow, BuildScope scope) throws IOException {
+			value = inflow.getInt32();
+		}
+
+		@Override
+		public NeFieldHandler getFieldHandler() {
+			return Int32NeFieldHandler.this;
+		}
+	}
+}

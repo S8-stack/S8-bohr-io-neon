@@ -5,37 +5,41 @@
  * @author pierreconvert
  *
  */
-module com.s8.core.bohr.neon {
+module com.s8.bohr.io.neon {
 	
 	
 	
 
 	/* <neon> */
 	
-	exports com.s8.io.bohr.neon.core;
+	exports com.s8.bohr.io.neon.core;
 	
-	exports com.s8.io.bohr.neon.fields;
-	exports com.s8.io.bohr.neon.fields.primitives;
-	exports com.s8.io.bohr.neon.fields.arrays;
-	exports com.s8.io.bohr.neon.fields.objects;
+	exports com.s8.bohr.io.neon.fields;
+	exports com.s8.bohr.io.neon.fields.primitives;
+	exports com.s8.bohr.io.neon.fields.arrays;
+	exports com.s8.bohr.io.neon.fields.objects;
 	
 	
 
-	exports com.s8.io.bohr.neon.providers;
+	exports com.s8.bohr.io.neon.providers;
 	
 	
-	exports com.s8.io.bohr.neon.methods;
-	exports com.s8.io.bohr.neon.methods.primitives;
-	exports com.s8.io.bohr.neon.methods.arrays;
-	exports com.s8.io.bohr.neon.methods.objects;
-	exports com.s8.io.bohr.neon.methods.zero;
+	exports com.s8.bohr.io.neon.methods;
+	exports com.s8.bohr.io.neon.methods.primitives;
+	exports com.s8.bohr.io.neon.methods.arrays;
+	exports com.s8.bohr.io.neon.methods.objects;
+	exports com.s8.bohr.io.neon.methods.zero;
+	
+	
+
+	exports com.s8.io.bohr.neon.test;
 	
 	
 
 	/* </neon> */
 	
 	requires transitive com.s8.api;
-	requires transitive com.s8.core.bohr.atom;
-	requires transitive com.s8.core.io.bytes;
+	requires transitive com.s8.bohr.atom;
+	requires transitive com.s8.base.io.bytes;
 	
 }
