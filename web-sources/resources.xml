@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<S8WebResources>
+	<root>/S8-core-bohr-neon</root>
+	<rsrc size="8987" type="JS">NeVertex.js</rsrc>
+	<rsrc size="3665" type="JS">NeBranch.js</rsrc>
+	<rsrc size="20792" type="JS">NeMethodRunner.js</rsrc>
+	<rsrc size="141" type="JS">NeObject.js</rsrc>
+	<rsrc size="12110" type="JS">NeObjectTypeHandler.js</rsrc>
+	<rsrc size="2346" type="JS">NeS8ExplicitDeserializer.js</rsrc>
+	<rsrc size="504" type="JS">NeFieldEntry.js</rsrc>
+	<rsrc size="1484" type="JS">NeProvider.js</rsrc>
+	<rsrc size="16945" type="JS">NeFieldParser.js</rsrc>
+	<rsrc size="9703" type="JS">NeJump.js</rsrc>
+</S8WebResources>

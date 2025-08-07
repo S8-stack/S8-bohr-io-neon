@@ -1,4 +1,4 @@
-package com.s8.core.bohr.neon.demos.repo2;
+package com.s8.bohr.io.neon.demos.repo2;
 
 import com.s8.api.web.S8WebObject;
 import com.s8.bohr.io.neon.core.NeBranch;

@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <classpath>
 	<classpathentry kind="src" path="sources"/>
-	<classpathentry kind="src" path="demos"/>
+	<classpathentry kind="src" path="web-sources"/>
 	<classpathentry kind="src" path="js-sources"/>
+	<classpathentry kind="src" path="demos"/>
 	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER">
 		<attributes>
 			<attribute name="module" value="true"/>

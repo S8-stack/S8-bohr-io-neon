@@ -31,8 +31,8 @@ module com.s8.bohr.io.neon {
 	exports com.s8.bohr.io.neon.methods.zero;
 	
 	
-
-	exports com.s8.io.bohr.neon.test;
+	exports com.s8.bohr.io.neon.test;
+	//opens S8-core-bohr-neon;
 	
 	
 
