@@ -30,14 +30,13 @@ module com.s8.bohr.io.neon {
 	exports com.s8.bohr.io.neon.methods.objects;
 	exports com.s8.bohr.io.neon.methods.zero;
 	
-	
-	exports com.s8.bohr.io.neon.test;
 	//opens S8-core-bohr-neon;
 	
 	
 
 	/* </neon> */
-	
+
+	requires transitive com.s8.meta;
 	requires transitive com.s8.api;
 	requires transitive com.s8.bohr.atom;
 	requires transitive com.s8.base.io.bytes;
