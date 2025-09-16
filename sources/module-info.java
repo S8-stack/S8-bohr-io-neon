@@ -1,13 +1,16 @@
-/**
- * 
- */
+
+import com.s8.meta.modular.S8Module;
+import com.s8.meta.modular.S8WebSources;
+
 /**
  * @author pierreconvert
  *
  */
+
+
+@S8Module(target = "S8-bohr-io-neon")
+@S8WebSources(webPath = "S8-core-io-neon")
 module com.s8.bohr.io.neon {
-	
-	
 	
 
 	/* <neon> */
@@ -36,7 +39,8 @@ module com.s8.bohr.io.neon {
 
 	/* </neon> */
 
-	requires transitive com.s8.meta;
+
+requires transitive com.s8.meta;
 	requires transitive com.s8.api;
 	requires transitive com.s8.bohr.atom;
 	requires transitive com.s8.base.io.bytes;
