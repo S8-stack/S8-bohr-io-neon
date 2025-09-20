@@ -1,15 +1,13 @@
 
-import com.s8.meta.modular.S8Module;
-import com.s8.meta.modular.S8WebSources;
+import com.s8.bohr.io.neon.S8BohrNeon;
+import com.s8.meta.modular.S8ModuleDescriptor;
 
 /**
  * @author pierreconvert
  *
  */
 
-
-@S8Module(target = "S8-bohr-io-neon")
-@S8WebSources(webPath = "S8-core-io-neon")
+@S8ModuleDescriptor(def = S8BohrNeon.class)
 module com.s8.bohr.io.neon {
 	
 
