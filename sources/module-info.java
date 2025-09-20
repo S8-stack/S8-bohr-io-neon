@@ -9,7 +9,8 @@ import com.s8.meta.modular.S8ModuleDescriptor;
 
 @S8ModuleDescriptor(def = S8BohrNeon.class)
 module com.s8.bohr.io.neon {
-	
+
+	exports com.s8.bohr.io.neon;
 
 	/* <neon> */
 	
