@@ -23,7 +23,7 @@ public class AircraftRotor extends S8WebObject {
 				vertex.outbound().setFloat64Field("pitch^2", p*p);
 				//vertex.outbound().setFloat64Field("pitch*radius", p * vertex.outbound().getFloat64Field("radius"));
 			});
-			flow.send();
+			flow.sendWebRefresh();
 		});
 
 	}
