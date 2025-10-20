@@ -4,8 +4,8 @@ import java.io.IOException;
 
 import com.s8.api.bytes.ByteInflow;
 import com.s8.api.flow.S8AsyncFlow;
+import com.s8.api.flow.S8FlowException;
 import com.s8.api.flow.delivery.S8WebResourceGenerator;
-import com.s8.api.front.functions.S8FrontException;
 import com.s8.api.front.functions.S8FrontFunction;
 import com.s8.bohr.atom.protocol.BOHR_Keywords;
 import com.s8.bohr.io.neon.methods.NeMethod;
@@ -41,9 +41,9 @@ public class NeInbound {
 	 * 
 	 * @param inflow
 	 * @throws IOException
-	 * @throws S8FrontException 
+	 * @throws S8FlowException 
 	 */
-	public void consume(S8AsyncFlow flow, ByteInflow inflow) throws IOException, S8FrontException {
+	public void consume(S8AsyncFlow flow, ByteInflow inflow) throws IOException, S8FlowException {
 		int code;
 		boolean isClosed = false;
 		while(!isClosed) {
@@ -84,9 +84,9 @@ public class NeInbound {
 	 * 
 	 * @param inflow
 	 * @throws IOException
-	 * @throws S8FrontException 
+	 * @throws S8FlowException 
 	 */
-	private void runFunc(S8AsyncFlow flow, ByteInflow inflow) throws IOException, S8FrontException {
+	private void runFunc(S8AsyncFlow flow, ByteInflow inflow) throws IOException, S8FlowException {
 		
 		String index = inflow.getStringUTF8();
 		NeVertex vertex = branch.vertices.get(index);
@@ -132,9 +132,9 @@ public class NeInbound {
 	 * 
 	 * @param inflow
 	 * @throws IOException
-	 * @throws S8FrontException 
+	 * @throws S8FlowException 
 	 */
-	private void runProvider(S8AsyncFlow flow, ByteInflow inflow) throws IOException, S8FrontException {
+	private void runProvider(S8AsyncFlow flow, ByteInflow inflow) throws IOException, S8FlowException {
 		
 		String index = inflow.getStringUTF8();
 		NeVertex vertex = branch.vertices.get(index);

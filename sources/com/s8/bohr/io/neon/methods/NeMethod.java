@@ -4,7 +4,7 @@ import java.io.IOException;
 
 import com.s8.api.bytes.ByteInflow;
 import com.s8.api.flow.S8AsyncFlow;
-import com.s8.api.front.functions.S8FrontException;
+import com.s8.api.flow.S8FlowException;
 import com.s8.api.front.functions.S8FrontFunction;
 import com.s8.bohr.atom.protocol.BOHR_Types;
 import com.s8.bohr.io.neon.core.NeBranch;
@@ -79,9 +79,9 @@ public abstract class NeMethod {
 	 * @param inflow
 	 * @param lambda
 	 * @throws IOException
-	 * @throws S8FrontException 
+	 * @throws S8FlowException 
 	 */
-	public abstract void run(NeBranch branch, S8AsyncFlow flow, ByteInflow inflow, S8FrontFunction function) throws IOException, S8FrontException;
+	public abstract void run(NeBranch branch, S8AsyncFlow flow, ByteInflow inflow, S8FrontFunction function) throws IOException, S8FlowException;
 
 
 

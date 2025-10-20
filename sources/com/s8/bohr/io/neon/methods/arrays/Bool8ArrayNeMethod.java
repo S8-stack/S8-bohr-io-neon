@@ -4,7 +4,7 @@ import java.io.IOException;
 
 import com.s8.api.bytes.ByteInflow;
 import com.s8.api.flow.S8AsyncFlow;
-import com.s8.api.front.functions.S8FrontException;
+import com.s8.api.flow.S8FlowException;
 import com.s8.api.front.functions.S8FrontFunction;
 import com.s8.api.front.functions.arrays.S8FrontFunction_Bool8Array;
 import com.s8.bohr.atom.protocol.BOHR_Types;
@@ -45,7 +45,7 @@ public class Bool8ArrayNeMethod extends NeMethod {
 
 
 	@Override
-	public void run(NeBranch branch, S8AsyncFlow flow, ByteInflow inflow, S8FrontFunction function) throws IOException, S8FrontException {
+	public void run(NeBranch branch, S8AsyncFlow flow, ByteInflow inflow, S8FrontFunction function) throws IOException, S8FlowException {
 		boolean[] arg = null;
 		int length = (int) inflow.getUInt7x();
 		if(length >= 0) {

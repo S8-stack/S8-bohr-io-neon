@@ -4,9 +4,9 @@ import java.io.IOException;
 
 import com.s8.api.bytes.ByteInflow;
 import com.s8.api.flow.S8AsyncFlow;
+import com.s8.api.flow.S8FlowException;
 import com.s8.api.front.S8FrontObject;
 import com.s8.api.front.S8FrontVertex;
-import com.s8.api.front.functions.S8FrontException;
 import com.s8.api.front.functions.S8FrontFunction;
 import com.s8.api.front.functions.objects.S8FrontFunction_Object;
 import com.s8.bohr.atom.protocol.BOHR_Types;
@@ -44,7 +44,7 @@ public class ObjectNeMethod<T extends S8FrontObject> extends NeMethod {
 
 	@SuppressWarnings("unchecked")
 	@Override
-	public void run(NeBranch branch, S8AsyncFlow flow, ByteInflow inflow, S8FrontFunction function) throws IOException, S8FrontException {
+	public void run(NeBranch branch, S8AsyncFlow flow, ByteInflow inflow, S8FrontFunction function) throws IOException, S8FlowException {
 		String index = inflow.getStringUTF8();
 		S8FrontVertex arg = index != null ? branch.getVertex(index) : null;
 		T object = (T) arg.getAttachedObject();

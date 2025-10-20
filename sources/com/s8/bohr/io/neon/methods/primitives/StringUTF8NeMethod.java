@@ -4,7 +4,7 @@ import java.io.IOException;
 
 import com.s8.api.bytes.ByteInflow;
 import com.s8.api.flow.S8AsyncFlow;
-import com.s8.api.front.functions.S8FrontException;
+import com.s8.api.flow.S8FlowException;
 import com.s8.api.front.functions.S8FrontFunction;
 import com.s8.api.front.functions.primitives.S8FrontFunction_StringUTF8;
 import com.s8.bohr.atom.protocol.BOHR_Types;
@@ -47,7 +47,7 @@ public class StringUTF8NeMethod extends NeMethod {
 
 
 	@Override
-	public void run(NeBranch branch, S8AsyncFlow flow, ByteInflow inflow, S8FrontFunction function) throws IOException, S8FrontException {
+	public void run(NeBranch branch, S8AsyncFlow flow, ByteInflow inflow, S8FrontFunction function) throws IOException, S8FlowException {
 		String arg = inflow.getStringUTF8();
 		((S8FrontFunction_StringUTF8) function).run(flow, arg);
 	}
