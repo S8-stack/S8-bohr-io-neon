@@ -1,6 +1,6 @@
 package com.s8.bohr.io.neon.demos.repo2;
 
-import com.s8.api.web.S8WebObject;
+import com.s8.api.front.S8FrontObject;
 import com.s8.bohr.io.neon.core.NeBranch;
 
 
@@ -11,7 +11,7 @@ import com.s8.bohr.io.neon.core.NeBranch;
  * Copyright (C) 2022, Pierre Convert. All rights reserved.
  * 
  */
-public class TestNeObject extends S8WebObject {
+public class TestNeObject extends S8FrontObject {
 
 
 	public TestNeObject(NeBranch branch) {

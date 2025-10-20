@@ -6,9 +6,10 @@ import java.util.List;
 
 import com.s8.api.bytes.ByteInflow;
 import com.s8.api.flow.S8AsyncFlow;
-import com.s8.api.web.S8WebObject;
-import com.s8.api.web.functions.NeFunction;
-import com.s8.api.web.functions.objects.ObjectsListNeFunction;
+import com.s8.api.front.S8FrontObject;
+import com.s8.api.front.functions.S8FrontException;
+import com.s8.api.front.functions.S8FrontFunction;
+import com.s8.api.front.functions.objects.S8FrontFunction_ObjectsList;
 import com.s8.bohr.atom.protocol.BOHR_Types;
 import com.s8.bohr.io.neon.core.NeBranch;
 import com.s8.bohr.io.neon.core.NeObjectTypeMethodsBlock;
@@ -21,7 +22,7 @@ import com.s8.bohr.io.neon.methods.NeMethod;
  * Copyright (C) 2022, Pierre Convert. All rights reserved.
  * 
  */
-public class ListNeMethod<T extends S8WebObject> extends NeMethod {
+public class ListNeMethod<T extends S8FrontObject> extends NeMethod {
 
 
 
@@ -45,7 +46,7 @@ public class ListNeMethod<T extends S8WebObject> extends NeMethod {
 
 	@SuppressWarnings("unchecked")
 	@Override
-	public void run(NeBranch branch, S8AsyncFlow flow, ByteInflow inflow, NeFunction function) throws IOException {
+	public void run(NeBranch branch, S8AsyncFlow flow, ByteInflow inflow, S8FrontFunction function) throws IOException, S8FrontException {
 		List<T> list = null;
 		int length = (int) inflow.getUInt7x();
 		if(length >= 0) {
@@ -55,6 +56,6 @@ public class ListNeMethod<T extends S8WebObject> extends NeMethod {
 				list.add(index != null ? (T) branch.getObject(index) : null);
 			}	
 		}
-		((ObjectsListNeFunction<T>) function).run(flow, list);	
+		((S8FrontFunction_ObjectsList<T>) function).run(flow, list);	
 	}
 }

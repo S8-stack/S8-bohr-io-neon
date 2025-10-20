@@ -1,6 +1,6 @@
 package com.s8.bohr.io.neon.core;
 
-import com.s8.api.web.functions.NeFunction;
+import com.s8.api.front.functions.S8FrontFunction;
 
 /**
  * 
@@ -12,7 +12,7 @@ import com.s8.api.web.functions.NeFunction;
 public class NeMethod {
 
 	
-	public NeFunction function;
+	public S8FrontFunction function;
 	
 	
 }

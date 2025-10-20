@@ -4,8 +4,9 @@ import java.io.IOException;
 
 import com.s8.api.bytes.ByteInflow;
 import com.s8.api.flow.S8AsyncFlow;
-import com.s8.api.web.functions.NeFunction;
-import com.s8.api.web.functions.none.VoidNeFunction;
+import com.s8.api.front.functions.S8FrontException;
+import com.s8.api.front.functions.S8FrontFunction;
+import com.s8.api.front.functions.none.S8FrontFunction_Void;
 import com.s8.bohr.atom.protocol.BOHR_Types;
 import com.s8.bohr.io.neon.core.NeBranch;
 import com.s8.bohr.io.neon.core.NeObjectTypeMethodsBlock;
@@ -45,8 +46,8 @@ public class VoidNeMethod extends NeMethod {
 
 
 	@Override
-	public void run(NeBranch branch, S8AsyncFlow flow, ByteInflow inflow, NeFunction function) throws IOException {
-		((VoidNeFunction) function).run(flow);
+	public void run(NeBranch branch, S8AsyncFlow flow, ByteInflow inflow, S8FrontFunction function) throws IOException, S8FrontException {
+		((S8FrontFunction_Void) function).run(flow);
 	}
 
 }

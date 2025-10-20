@@ -4,10 +4,10 @@ import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.s8.api.front.S8FrontObject;
+import com.s8.api.front.S8FrontVertexOutbound;
 import com.s8.api.serial.S8ExplicitSerialPrototype;
 import com.s8.api.serial.S8ExplicitSerializable;
-import com.s8.api.web.S8WebObject;
-import com.s8.api.web.S8WebVertexOutbound;
 import com.s8.bohr.io.neon.NeException;
 import com.s8.bohr.io.neon.fields.NeFieldUpdate;
 import com.s8.bohr.io.neon.fields.arrays.Bool8ArrayNeFieldHandler;
@@ -43,7 +43,7 @@ import com.s8.bohr.io.neon.fields.primitives.UInt8NeFieldHandler;
  * Copyright (C) 2022, Pierre Convert. All rights reserved.
  *
  */
-public class NeVertexOutbound implements S8WebVertexOutbound {
+public class NeVertexOutbound implements S8FrontVertexOutbound {
 
 	public final NeVertex vertex;
 
@@ -411,7 +411,7 @@ public class NeVertexOutbound implements S8WebVertexOutbound {
 
 
 	@Override
-	public <T extends S8WebObject> void setObjectField(String name, T value) {
+	public <T extends S8FrontObject> void setObjectField(String name, T value) {
 		try {
 			ObjNeFieldHandler<T> field = prototype.getObjField(name);
 			pushUpdate(field.createValue(value));
@@ -423,7 +423,7 @@ public class NeVertexOutbound implements S8WebVertexOutbound {
 
 
 	@Override
-	public <T extends S8WebObject> void setObjectListField(String name, List<T> value) {
+	public <T extends S8FrontObject> void setObjectListField(String name, List<T> value) {
 		try {
 			ListNeFieldHandler<T> field = prototype.getObjArrayField(name);
 			pushUpdate(field.createUpdate(value));
@@ -435,7 +435,7 @@ public class NeVertexOutbound implements S8WebVertexOutbound {
 
 
 	@Override
-	public <T extends S8WebObject> void setObjectListField(String name, T[] value) {
+	public <T extends S8FrontObject> void setObjectListField(String name, T[] value) {
 
 		/*  transform array into list */
 		int n = value.length;
@@ -447,7 +447,7 @@ public class NeVertexOutbound implements S8WebVertexOutbound {
 
 
 	@Override
-	public <T extends S8WebObject> void setObjectListField(String name, T singleValue) {
+	public <T extends S8FrontObject> void setObjectListField(String name, T singleValue) {
 
 		/*  transform array into list */
 		List<T> list = new ArrayList<>();

@@ -3,9 +3,9 @@ package com.s8.bohr.io.neon.core;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.s8.api.web.S8WebFront;
-import com.s8.api.web.S8WebObject;
-import com.s8.api.web.S8WebVertex;
+import com.s8.api.front.S8FrontObject;
+import com.s8.api.front.S8FrontSession;
+import com.s8.api.front.S8FrontVertex;
 import com.s8.base.io.bytes.base64.Base64Composer;
 
 /**
@@ -16,7 +16,7 @@ import com.s8.base.io.bytes.base64.Base64Composer;
  * Copyright (C) 2022, Pierre Convert. All rights reserved.
  *
  */
-public class NeBranch implements S8WebFront {
+public class NeBranch implements S8FrontSession {
 	
 	
 	public final String id;
@@ -107,7 +107,7 @@ public class NeBranch implements S8WebFront {
 	 * @param index
 	 * @return
 	 */
-	public S8WebVertex getVertex(String index) {
+	public S8FrontVertex getVertex(String index) {
 		return vertices.get(index);
 	}
 	
@@ -117,8 +117,8 @@ public class NeBranch implements S8WebFront {
 	 * @param index
 	 * @return
 	 */
-	public S8WebObject getObject(String index) {
-		S8WebVertex vertex = vertices.get(index);
+	public S8FrontObject getObject(String index) {
+		S8FrontVertex vertex = vertices.get(index);
 		return vertex != null ? vertex.getAttachedObject() : null;
 	}
 
@@ -142,7 +142,7 @@ public class NeBranch implements S8WebFront {
 
 
 	@Override
-	public S8WebVertex createVertex(String typeName, S8WebObject object) {
+	public S8FrontVertex createVertex(String typeName, S8FrontObject object) {
 		return new NeVertex(this, typeName, object);
 	}
 

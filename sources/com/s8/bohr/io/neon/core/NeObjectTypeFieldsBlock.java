@@ -5,9 +5,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 import com.s8.api.bytes.ByteOutflow;
+import com.s8.api.front.S8FrontObject;
 import com.s8.api.serial.S8ExplicitSerialPrototype;
 import com.s8.api.serial.S8ExplicitSerializable;
-import com.s8.api.web.S8WebObject;
 import com.s8.bohr.io.neon.NeException;
 import com.s8.bohr.io.neon.fields.NeFieldHandler;
 import com.s8.bohr.io.neon.fields.NeFieldUpdate;
@@ -662,7 +662,7 @@ public class NeObjectTypeFieldsBlock {
 
 
 	@SuppressWarnings("unchecked")
-	public <T extends S8WebObject> ObjNeFieldHandler<T> getObjField(String name) throws NeException {
+	public <T extends S8FrontObject> ObjNeFieldHandler<T> getObjField(String name) throws NeException {
 		NeFieldHandler field = fieldComposersByName.get(name);
 		if(field != null) {
 			if(field.getSignature() != ObjNeFieldHandler.SIGNATURE) { 
@@ -679,7 +679,7 @@ public class NeObjectTypeFieldsBlock {
 
 
 	@SuppressWarnings("unchecked")
-	public <T extends S8WebObject> ListNeFieldHandler<T> getObjArrayField(String name) throws NeException {
+	public <T extends S8FrontObject> ListNeFieldHandler<T> getObjArrayField(String name) throws NeException {
 		NeFieldHandler field = fieldComposersByName.get(name);
 		if(field != null) {
 			if(field.getSignature() != ListNeFieldHandler.SIGNATURE) { 

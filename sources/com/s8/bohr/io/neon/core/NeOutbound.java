@@ -5,7 +5,7 @@ import java.util.LinkedList;
 import java.util.Queue;
 
 import com.s8.api.bytes.ByteOutflow;
-import com.s8.api.web.S8WebVertex;
+import com.s8.api.front.S8FrontVertex;
 import com.s8.bohr.atom.protocol.BOHR_Keywords;
 
 /**
@@ -24,7 +24,7 @@ public class NeOutbound {
 	/**
 	 * 
 	 */
-	private Queue<S8WebVertex> unpublishedChanges;
+	private Queue<S8FrontVertex> unpublishedChanges;
 	
 	
 	/**
@@ -33,7 +33,7 @@ public class NeOutbound {
 	public NeOutbound(NeBranch branch) {
 		super();
 		this.branch = branch;
-		unpublishedChanges = new LinkedList<S8WebVertex>();
+		unpublishedChanges = new LinkedList<S8FrontVertex>();
 	}
 	
 	
@@ -65,7 +65,7 @@ public class NeOutbound {
 	 * 
 	 * @param object
 	 */
-	public void notifyChanged(S8WebVertex object) {
+	public void notifyChanged(S8FrontVertex object) {
 		unpublishedChanges.add(object);
 	}
 	

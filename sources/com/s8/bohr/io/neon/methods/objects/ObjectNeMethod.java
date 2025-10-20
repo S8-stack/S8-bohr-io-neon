@@ -4,10 +4,11 @@ import java.io.IOException;
 
 import com.s8.api.bytes.ByteInflow;
 import com.s8.api.flow.S8AsyncFlow;
-import com.s8.api.web.S8WebObject;
-import com.s8.api.web.S8WebVertex;
-import com.s8.api.web.functions.NeFunction;
-import com.s8.api.web.functions.objects.ObjectNeFunction;
+import com.s8.api.front.S8FrontObject;
+import com.s8.api.front.S8FrontVertex;
+import com.s8.api.front.functions.S8FrontException;
+import com.s8.api.front.functions.S8FrontFunction;
+import com.s8.api.front.functions.objects.S8FrontFunction_Object;
 import com.s8.bohr.atom.protocol.BOHR_Types;
 import com.s8.bohr.io.neon.core.NeBranch;
 import com.s8.bohr.io.neon.core.NeObjectTypeMethodsBlock;
@@ -20,7 +21,7 @@ import com.s8.bohr.io.neon.methods.NeMethod;
  * Copyright (C) 2022, Pierre Convert. All rights reserved.
  * 
  */
-public class ObjectNeMethod<T extends S8WebObject> extends NeMethod {
+public class ObjectNeMethod<T extends S8FrontObject> extends NeMethod {
 
 
 
@@ -43,10 +44,10 @@ public class ObjectNeMethod<T extends S8WebObject> extends NeMethod {
 
 	@SuppressWarnings("unchecked")
 	@Override
-	public void run(NeBranch branch, S8AsyncFlow flow, ByteInflow inflow, NeFunction function) throws IOException {
+	public void run(NeBranch branch, S8AsyncFlow flow, ByteInflow inflow, S8FrontFunction function) throws IOException, S8FrontException {
 		String index = inflow.getStringUTF8();
-		S8WebVertex arg = index != null ? branch.getVertex(index) : null;
+		S8FrontVertex arg = index != null ? branch.getVertex(index) : null;
 		T object = (T) arg.getAttachedObject();
-		((ObjectNeFunction<T>) function).run(flow, object);
+		((S8FrontFunction_Object<T>) function).run(flow, object);
 	}
 }

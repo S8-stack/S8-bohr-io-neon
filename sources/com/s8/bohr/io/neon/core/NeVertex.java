@@ -3,11 +3,11 @@ package com.s8.bohr.io.neon.core;
 import java.io.IOException;
 
 import com.s8.api.bytes.ByteOutflow;
-import com.s8.api.web.S8WebObject;
-import com.s8.api.web.S8WebVertex;
-import com.s8.api.web.S8WebVertexOutbound;
-import com.s8.api.web.S8WebVertexInbound;
-import com.s8.api.web.WebS8VertexProviders;
+import com.s8.api.front.S8FrontObject;
+import com.s8.api.front.S8FrontVertex;
+import com.s8.api.front.S8FrontVertexInbound;
+import com.s8.api.front.S8FrontVertexOutbound;
+import com.s8.api.front.S8FrontVertexProviders;
 import com.s8.bohr.atom.protocol.BOHR_Keywords;
 
 
@@ -18,11 +18,11 @@ import com.s8.bohr.atom.protocol.BOHR_Keywords;
  * Copyright (C) 2022, Pierre Convert. All rights reserved.
  *
  */
-public class NeVertex implements S8WebVertex {
+public class NeVertex implements S8FrontVertex {
 
 	public final NeBranch branch;
 
-	public final S8WebObject object;
+	public final S8FrontObject object;
 
 	private boolean hasUnpublishedChanges = false;
 
@@ -58,7 +58,7 @@ public class NeVertex implements S8WebVertex {
 	 * 
 	 * @param branch
 	 */
-	public NeVertex(NeBranch branch, String typeName, S8WebObject object) {
+	public NeVertex(NeBranch branch, String typeName, S8FrontObject object) {
 		super();
 
 
@@ -78,7 +78,7 @@ public class NeVertex implements S8WebVertex {
 	}
 
 	@Override
-	public S8WebObject getAttachedObject() {
+	public S8FrontObject getAttachedObject() {
 		return object;
 	}
 	
@@ -208,17 +208,17 @@ public class NeVertex implements S8WebVertex {
 	
 
 	@Override
-	public S8WebVertexOutbound outbound() {
+	public S8FrontVertexOutbound outbound() {
 		return outbound;
 	}
 
 	@Override
-	public S8WebVertexInbound inbound() {
+	public S8FrontVertexInbound inbound() {
 		return inbound;
 	}
 
 	@Override
-	public WebS8VertexProviders providers() {
+	public S8FrontVertexProviders providers() {
 		return providers;
 	}
 

@@ -5,7 +5,8 @@ import java.io.IOException;
 import com.s8.api.bytes.ByteInflow;
 import com.s8.api.flow.S8AsyncFlow;
 import com.s8.api.flow.delivery.S8WebResourceGenerator;
-import com.s8.api.web.functions.NeFunction;
+import com.s8.api.front.functions.S8FrontException;
+import com.s8.api.front.functions.S8FrontFunction;
 import com.s8.bohr.atom.protocol.BOHR_Keywords;
 import com.s8.bohr.io.neon.methods.NeMethod;
 import com.s8.bohr.io.neon.providers.NeProvider;
@@ -40,8 +41,9 @@ public class NeInbound {
 	 * 
 	 * @param inflow
 	 * @throws IOException
+	 * @throws S8FrontException 
 	 */
-	public void consume(S8AsyncFlow flow, ByteInflow inflow) throws IOException {
+	public void consume(S8AsyncFlow flow, ByteInflow inflow) throws IOException, S8FrontException {
 		int code;
 		boolean isClosed = false;
 		while(!isClosed) {
@@ -82,8 +84,9 @@ public class NeInbound {
 	 * 
 	 * @param inflow
 	 * @throws IOException
+	 * @throws S8FrontException 
 	 */
-	private void runFunc(S8AsyncFlow flow, ByteInflow inflow) throws IOException {
+	private void runFunc(S8AsyncFlow flow, ByteInflow inflow) throws IOException, S8FrontException {
 		
 		String index = inflow.getStringUTF8();
 		NeVertex vertex = branch.vertices.get(index);
@@ -95,7 +98,7 @@ public class NeInbound {
 		
 		int ordinal = method.ordinal;
 		
-		NeFunction function = vertex.inbound.getFunction(ordinal);
+		S8FrontFunction function = vertex.inbound.getFunction(ordinal);
 		if(function == null) { throw new IOException("Missing func @ code = "+code+", for index = "+index); }
 		
 		/* run function */
@@ -129,8 +132,9 @@ public class NeInbound {
 	 * 
 	 * @param inflow
 	 * @throws IOException
+	 * @throws S8FrontException 
 	 */
-	private void runProvider(S8AsyncFlow flow, ByteInflow inflow) throws IOException {
+	private void runProvider(S8AsyncFlow flow, ByteInflow inflow) throws IOException, S8FrontException {
 		
 		String index = inflow.getStringUTF8();
 		NeVertex vertex = branch.vertices.get(index);

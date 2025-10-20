@@ -4,8 +4,9 @@ import java.io.IOException;
 
 import com.s8.api.bytes.ByteInflow;
 import com.s8.api.flow.S8AsyncFlow;
-import com.s8.api.web.functions.NeFunction;
-import com.s8.api.web.functions.arrays.Float64ArrayNeFunction;
+import com.s8.api.front.functions.S8FrontException;
+import com.s8.api.front.functions.S8FrontFunction;
+import com.s8.api.front.functions.arrays.S8FrontFunction_Float64Array;
 import com.s8.bohr.atom.protocol.BOHR_Types;
 import com.s8.bohr.io.neon.core.NeBranch;
 import com.s8.bohr.io.neon.core.NeObjectTypeMethodsBlock;
@@ -45,7 +46,7 @@ public class Float64ArrayNeMethod extends NeMethod {
 
 
 	@Override
-	public void run(NeBranch branch, S8AsyncFlow flow, ByteInflow inflow, NeFunction function) throws IOException {
+	public void run(NeBranch branch, S8AsyncFlow flow, ByteInflow inflow, S8FrontFunction function) throws IOException, S8FrontException {
 		double[] arg = null;
 		int length = (int) inflow.getUInt7x();
 		if(length >= 0) {
@@ -53,7 +54,7 @@ public class Float64ArrayNeMethod extends NeMethod {
 			for(int i=0; i<length; i++) { arg[i] = inflow.getFloat64(); }
 		
 		}
-		((Float64ArrayNeFunction) function).run(flow, arg);
+		((S8FrontFunction_Float64Array) function).run(flow, arg);
 	}
 
 

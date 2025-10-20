@@ -1,7 +1,7 @@
 package com.s8.bohr.io.neon.core;
 
 import com.s8.api.flow.delivery.S8WebResourceGenerator;
-import com.s8.api.web.WebS8VertexProviders;
+import com.s8.api.front.S8FrontVertexProviders;
 import com.s8.bohr.io.neon.providers.NeProvider;
 import com.s8.bohr.io.neon.providers.RawNeProvider;
 
@@ -13,7 +13,7 @@ import com.s8.bohr.io.neon.providers.RawNeProvider;
  * Copyright (C) 2022, Pierre Convert. All rights reserved.
  *
  */
-public class NeVertexProviders0 implements WebS8VertexProviders {
+public class NeVertexProviders0 implements S8FrontVertexProviders {
 
 
 	public final NeVertex vertex;
