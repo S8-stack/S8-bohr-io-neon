@@ -4,9 +4,9 @@ import java.io.IOException;
 import java.util.LinkedList;
 import java.util.Queue;
 
-import com.s8.api.bytes.ByteOutflow;
-import com.s8.api.front.S8FrontVertex;
 import com.s8.bohr.atom.protocol.BOHR_Keywords;
+import com.s8.meta.api.bytes.ByteOutflow;
+import com.s8.meta.api.front.S8FrontVertex;
 
 /**
  * 

@@ -2,10 +2,10 @@ package com.s8.bohr.io.neon.fields;
 
 import java.io.IOException;
 
-import com.s8.api.bytes.ByteInflow;
-import com.s8.api.bytes.ByteOutflow;
 import com.s8.bohr.atom.protocol.BOHR_Keywords;
 import com.s8.bohr.io.neon.core.BuildScope;
+import com.s8.meta.api.bytes.ByteInflow;
+import com.s8.meta.api.bytes.ByteOutflow;
 
 /**
  * 

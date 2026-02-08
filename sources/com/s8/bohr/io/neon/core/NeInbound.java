@@ -2,14 +2,14 @@ package com.s8.bohr.io.neon.core;
 
 import java.io.IOException;
 
-import com.s8.api.bytes.ByteInflow;
-import com.s8.api.flow.S8AsyncFlow;
-import com.s8.api.flow.S8FlowException;
-import com.s8.api.flow.delivery.S8WebResourceGenerator;
-import com.s8.api.front.functions.S8FrontFunction;
 import com.s8.bohr.atom.protocol.BOHR_Keywords;
 import com.s8.bohr.io.neon.methods.NeMethod;
 import com.s8.bohr.io.neon.providers.NeProvider;
+import com.s8.meta.api.bytes.ByteInflow;
+import com.s8.meta.api.flow.S8AsyncFlow;
+import com.s8.meta.api.flow.S8FlowException;
+import com.s8.meta.api.flow.delivery.S8WebResourceGenerator;
+import com.s8.meta.api.front.functions.S8FrontFunction;
 
 
 

@@ -4,8 +4,6 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.s8.api.bytes.ByteInflow;
-import com.s8.api.front.S8FrontObject;
 import com.s8.bohr.io.neon.methods.NeMethod;
 import com.s8.bohr.io.neon.methods.arrays.Bool8ArrayNeMethod;
 import com.s8.bohr.io.neon.methods.arrays.Float32ArrayNeMethod;
@@ -34,6 +32,8 @@ import com.s8.bohr.io.neon.methods.primitives.UInt32NeMethod;
 import com.s8.bohr.io.neon.methods.primitives.UInt64NeMethod;
 import com.s8.bohr.io.neon.methods.primitives.UInt8NeMethod;
 import com.s8.bohr.io.neon.methods.zero.VoidNeMethod;
+import com.s8.meta.api.bytes.ByteInflow;
+import com.s8.meta.api.front.S8FrontObject;
 
 
 

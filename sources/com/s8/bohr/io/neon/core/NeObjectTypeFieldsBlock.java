@@ -4,10 +4,6 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.s8.api.bytes.ByteOutflow;
-import com.s8.api.front.S8FrontObject;
-import com.s8.api.serial.S8ExplicitSerialPrototype;
-import com.s8.api.serial.S8ExplicitSerializable;
 import com.s8.bohr.io.neon.NeException;
 import com.s8.bohr.io.neon.fields.NeFieldHandler;
 import com.s8.bohr.io.neon.fields.NeFieldUpdate;
@@ -39,6 +35,10 @@ import com.s8.bohr.io.neon.fields.primitives.UInt16NeFieldHandler;
 import com.s8.bohr.io.neon.fields.primitives.UInt32NeFieldHandler;
 import com.s8.bohr.io.neon.fields.primitives.UInt64NeFieldHandler;
 import com.s8.bohr.io.neon.fields.primitives.UInt8NeFieldHandler;
+import com.s8.meta.api.bytes.ByteOutflow;
+import com.s8.meta.api.front.S8FrontObject;
+import com.s8.meta.api.serial.S8ExplicitSerialPrototype;
+import com.s8.meta.api.serial.S8ExplicitSerializable;
 
 
 

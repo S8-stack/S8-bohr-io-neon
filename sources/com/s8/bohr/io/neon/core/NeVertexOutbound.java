@@ -4,10 +4,6 @@ import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.s8.api.front.S8FrontObject;
-import com.s8.api.front.S8FrontVertexOutbound;
-import com.s8.api.serial.S8ExplicitSerialPrototype;
-import com.s8.api.serial.S8ExplicitSerializable;
 import com.s8.bohr.io.neon.NeException;
 import com.s8.bohr.io.neon.fields.NeFieldUpdate;
 import com.s8.bohr.io.neon.fields.arrays.Bool8ArrayNeFieldHandler;
@@ -34,6 +30,10 @@ import com.s8.bohr.io.neon.fields.primitives.UInt16NeFieldHandler;
 import com.s8.bohr.io.neon.fields.primitives.UInt32NeFieldHandler;
 import com.s8.bohr.io.neon.fields.primitives.UInt64NeFieldHandler;
 import com.s8.bohr.io.neon.fields.primitives.UInt8NeFieldHandler;
+import com.s8.meta.api.front.S8FrontObject;
+import com.s8.meta.api.front.S8FrontVertexOutbound;
+import com.s8.meta.api.serial.S8ExplicitSerialPrototype;
+import com.s8.meta.api.serial.S8ExplicitSerializable;
 
 
 /**
