@@ -7,6 +7,7 @@ import com.s8.base.io.bytes.base64.Base64Composer;
 import com.s8.meta.api.front.S8FrontObject;
 import com.s8.meta.api.front.S8FrontSession;
 import com.s8.meta.api.front.S8FrontVertex;
+import com.s8.meta.api.serial.S8SerialPrototype;
 
 /**
  * 
@@ -23,9 +24,13 @@ public class NeBranch implements S8FrontSession {
 	
 	
 	
-	final Map<String, NeObjectTypeHandler> prototypesByName;
+	final Map<String, NeSerialTypeHandler> serialTypesByName = new HashMap<>();
 	
-	final Map<Long, NeObjectTypeHandler> prototypesByCode;
+	final Map<Long, NeSerialTypeHandler> serialTypesByCode = new HashMap<>();
+	
+	final Map<String, NeObjectTypeHandler> objectTypesByName = new HashMap<>();
+	
+	final Map<Long, NeObjectTypeHandler> objectTypesByCode = new HashMap<>();
 	
 	
 	/**
@@ -40,6 +45,8 @@ public class NeBranch implements S8FrontSession {
 	public long highestObjectId = 0x02L;
 	
 	public long highestTypeCode = 0x02L;
+
+	public long highestSerialTypeCode = 0x02L;
 	
 	
 	
@@ -59,8 +66,6 @@ public class NeBranch implements S8FrontSession {
 		super();
 		this.id = id;
 		
-		prototypesByName = new HashMap<>();
-		prototypesByCode = new HashMap<>();
 		vertices = new HashMap<>();
 		
 		
@@ -130,11 +135,11 @@ public class NeBranch implements S8FrontSession {
 	 * @return
 	 */
 	public NeObjectTypeHandler retrieveObjectPrototype(String typename) {
-		return prototypesByName.computeIfAbsent(typename, name -> {
+		return objectTypesByName.computeIfAbsent(typename, name -> {
 			NeObjectTypeHandler proto = new NeObjectTypeHandler(name, highestTypeCode++);
 			
 			// store by code (so share code with front)
-			prototypesByCode.put(proto.code, proto);
+			objectTypesByCode.put(proto.code, proto);
 			return proto;
 		});
 	}
@@ -144,6 +149,20 @@ public class NeBranch implements S8FrontSession {
 	@Override
 	public S8FrontVertex createVertex(String typeName, S8FrontObject object) {
 		return new NeVertex(this, typeName, object);
+	}
+
+	public NeSerialTypeHandler getSerialTypeHandlerByCode(long code) {
+		return serialTypesByCode.get(code);
+	}
+
+	public NeSerialTypeHandler getSerialTypeHandlerByProto(S8SerialPrototype<?> serialPrototype) {
+		return serialTypesByName.computeIfAbsent(serialPrototype.getClass().getName(), _ -> {
+			NeSerialTypeHandler proto =  new NeSerialTypeHandler(serialPrototype, highestSerialTypeCode++);
+			// store by code (so share code with front)
+			serialTypesByCode.put(proto.code, proto);
+			
+			return proto;
+		});
 	}
 
 }

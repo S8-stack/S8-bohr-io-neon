@@ -154,7 +154,7 @@ public class NeVertex implements S8FrontVertex {
 
 			/* publish prototype */
 			prototype.publish_DECLARE_TYPE(outflow);
-
+			
 			if(isCreateUnpublished) {
 
 				// declare type
@@ -166,7 +166,7 @@ public class NeVertex implements S8FrontVertex {
 				/* publish index */
 				outflow.putStringUTF8(index);
 
-				prototype.fields.publishFields(outbound.pullUpdates(), outflow);
+				prototype.fields.publishFields(branch.outbound, outbound.pullUpdates(), outflow);
 
 				outflow.putUInt8(BOHR_Keywords.CLOSE_NODE);
 
@@ -181,7 +181,7 @@ public class NeVertex implements S8FrontVertex {
 				outflow.putStringUTF8(index);
 
 				/* fields */
-				prototype.fields.publishFields(outbound.pullUpdates(), outflow);
+				prototype.fields.publishFields(branch.outbound, outbound.pullUpdates(), outflow);
 
 				outflow.putUInt8(BOHR_Keywords.CLOSE_NODE);
 

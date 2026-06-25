@@ -19,10 +19,10 @@ import com.s8.bohr.io.neon.fields.arrays.UInt16ArrayNeFieldHandler;
 import com.s8.bohr.io.neon.fields.arrays.UInt32ArrayNeFieldHandler;
 import com.s8.bohr.io.neon.fields.arrays.UInt64ArrayNeFieldHandler;
 import com.s8.bohr.io.neon.fields.arrays.UInt8ArrayNeFieldHandler;
-import com.s8.bohr.io.neon.fields.objects.ExplicitSerializableArrayNeFieldHandler;
-import com.s8.bohr.io.neon.fields.objects.ExplicitSerializableNeFieldHandler;
 import com.s8.bohr.io.neon.fields.objects.ListNeFieldHandler;
 import com.s8.bohr.io.neon.fields.objects.ObjNeFieldHandler;
+import com.s8.bohr.io.neon.fields.objects.SerializableArrayNeFieldHandler;
+import com.s8.bohr.io.neon.fields.objects.SerializableNeFieldHandler;
 import com.s8.bohr.io.neon.fields.primitives.Bool8NeFieldHandler;
 import com.s8.bohr.io.neon.fields.primitives.Float32NeFieldHandler;
 import com.s8.bohr.io.neon.fields.primitives.Float64NeFieldHandler;
@@ -37,8 +37,6 @@ import com.s8.bohr.io.neon.fields.primitives.UInt64NeFieldHandler;
 import com.s8.bohr.io.neon.fields.primitives.UInt8NeFieldHandler;
 import com.s8.meta.api.bytes.ByteOutflow;
 import com.s8.meta.api.front.S8FrontObject;
-import com.s8.meta.api.serial.S8ExplicitSerialPrototype;
-import com.s8.meta.api.serial.S8ExplicitSerializable;
 
 
 
@@ -617,43 +615,34 @@ public class NeObjectTypeFieldsBlock {
 
 
 
-	public ExplicitSerializableNeFieldHandler getSerializableField(
-			String name, 
-			S8ExplicitSerialPrototype<?> serialProto) throws NeException {
+	public SerializableNeFieldHandler getSerializableField(String name) throws NeException {
 		NeFieldHandler field = fieldComposersByName.get(name);
 		if(field != null) {
-			if(field.getSignature() != ExplicitSerializableNeFieldHandler.SIGNATURE) { 
+			if(field.getSignature() != SerializableNeFieldHandler.SIGNATURE) { 
 				throw new NeException("Cannot change field signature"); }
 			
-			ExplicitSerializableNeFieldHandler sField = (ExplicitSerializableNeFieldHandler) field;
-			if(sField.getSerialPrototype() != serialProto) { 
-				throw new NeException("Cannot change type of serial"); }
+			SerializableNeFieldHandler sField = (SerializableNeFieldHandler) field;
+			
 			
 			return sField;
 		}
 		else {
-			if(serialProto == null) { throw new NeException("Cannot cdefine field without a non null serial proto"); }
-			ExplicitSerializableNeFieldHandler newField = new ExplicitSerializableNeFieldHandler(this, name, serialProto);
+			SerializableNeFieldHandler newField = new SerializableNeFieldHandler(this, name);
 			appendField(newField);
 			return newField;
 		}
 	}
 	
 	
-	@SuppressWarnings("unchecked")
-	public <S extends S8ExplicitSerializable> ExplicitSerializableArrayNeFieldHandler<S> getSerializableArrayField(
-			String name, 
-			S8ExplicitSerialPrototype<S> serialProto) throws NeException {
+	public SerializableArrayNeFieldHandler getSerializableArrayField(String name) throws NeException {
 		NeFieldHandler field = fieldComposersByName.get(name);
 		if(field != null) {
-			if(field.getSignature() != ExplicitSerializableArrayNeFieldHandler.SIGNATURE) { 
+			if(field.getSignature() != SerializableArrayNeFieldHandler.SIGNATURE) { 
 				throw new NeException("Cannot change field signature"); }
-			return (ExplicitSerializableArrayNeFieldHandler<S>) field;
+			return (SerializableArrayNeFieldHandler) field;
 		}
 		else {
-			if(serialProto == null) { throw new NeException("Cannot cdefine field without a non null serial proto"); }
-			ExplicitSerializableArrayNeFieldHandler<S> newField = 
-					new ExplicitSerializableArrayNeFieldHandler<S>(this, name, serialProto);
+			SerializableArrayNeFieldHandler newField = new SerializableArrayNeFieldHandler(this, name);
 			appendField(newField);
 			return newField;
 		}
@@ -727,7 +716,7 @@ public class NeObjectTypeFieldsBlock {
 	 * @param outflow
 	 * @throws IOException
 	 */
-	public void publishFields(NeFieldUpdate[] updates, ByteOutflow outflow) throws IOException {
+	public void publishFields(NeOutbound outbound,  NeFieldUpdate[] updates, ByteOutflow outflow) throws IOException {
 
 
 		int n = updates.length;
@@ -744,7 +733,7 @@ public class NeObjectTypeFieldsBlock {
 				field.declare(outflow);
 
 				/* publish entry */
-				update.publishEntry(field.code, outflow);
+				update.publish(outbound, field.code, outflow);
 			}
 		}
 	}

@@ -4,6 +4,7 @@ import java.io.IOException;
 
 import com.s8.bohr.atom.protocol.BOHR_Keywords;
 import com.s8.bohr.io.neon.core.BuildScope;
+import com.s8.bohr.io.neon.core.NeOutbound;
 import com.s8.meta.api.bytes.ByteInflow;
 import com.s8.meta.api.bytes.ByteOutflow;
 
@@ -36,14 +37,7 @@ public abstract class NeFieldUpdate {
 	 * @param inflow
 	 * @throws IOException
 	 */
-	public abstract void parse(ByteInflow inflow, BuildScope scope) throws IOException;
-
-
-	/*
-	 * publish the value
-	 */
-	public abstract void compose(ByteOutflow outflow) throws IOException;
-
+	public abstract void parse(NeOutbound inbound, ByteInflow inflow, BuildScope scope) throws IOException;
 
 
 
@@ -55,7 +49,11 @@ public abstract class NeFieldUpdate {
 	 * @param outflow
 	 * @throws IOException
 	 */
-	public void publishEntry(int code, ByteOutflow outflow) throws IOException {
+	public abstract void publish(NeOutbound outbound, int code, ByteOutflow outflow) throws IOException;
+	
+	
+	public void publishHeader(int code, ByteOutflow outflow) throws IOException {
+		
 
 		/* publish field advertiser */
 		outflow.putUInt8(BOHR_Keywords.SET_VALUE);
@@ -63,8 +61,6 @@ public abstract class NeFieldUpdate {
 		/* publish field code */
 		outflow.putUInt8(code);
 
-		/* publish field value */
-		compose(outflow);
 	}
 
 }

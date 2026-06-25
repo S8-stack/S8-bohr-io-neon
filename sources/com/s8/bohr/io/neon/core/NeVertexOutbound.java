@@ -14,10 +14,10 @@ import com.s8.bohr.io.neon.fields.arrays.StringUTF8ArrayNeFieldHandler;
 import com.s8.bohr.io.neon.fields.arrays.UInt16ArrayNeFieldHandler;
 import com.s8.bohr.io.neon.fields.arrays.UInt32ArrayNeFieldHandler;
 import com.s8.bohr.io.neon.fields.arrays.UInt8ArrayNeFieldHandler;
-import com.s8.bohr.io.neon.fields.objects.ExplicitSerializableArrayNeFieldHandler;
-import com.s8.bohr.io.neon.fields.objects.ExplicitSerializableNeFieldHandler;
 import com.s8.bohr.io.neon.fields.objects.ListNeFieldHandler;
 import com.s8.bohr.io.neon.fields.objects.ObjNeFieldHandler;
+import com.s8.bohr.io.neon.fields.objects.SerializableArrayNeFieldHandler;
+import com.s8.bohr.io.neon.fields.objects.SerializableNeFieldHandler;
 import com.s8.bohr.io.neon.fields.primitives.Bool8NeFieldHandler;
 import com.s8.bohr.io.neon.fields.primitives.Float32NeFieldHandler;
 import com.s8.bohr.io.neon.fields.primitives.Float64NeFieldHandler;
@@ -32,7 +32,6 @@ import com.s8.bohr.io.neon.fields.primitives.UInt64NeFieldHandler;
 import com.s8.bohr.io.neon.fields.primitives.UInt8NeFieldHandler;
 import com.s8.meta.api.front.S8FrontObject;
 import com.s8.meta.api.front.S8FrontVertexOutbound;
-import com.s8.meta.api.serial.S8ExplicitSerialPrototype;
 import com.s8.meta.api.serial.S8ExplicitSerializable;
 
 
@@ -367,8 +366,7 @@ public class NeVertexOutbound implements S8FrontVertexOutbound {
 	@Override
 	public <S extends S8ExplicitSerializable> void setSerializableField(String name, S value)  {
 		try {
-			S8ExplicitSerialPrototype<?> serialProto = value != null ? value.getSerialPrototype() : null;
-			ExplicitSerializableNeFieldHandler field = prototype.getSerializableField(name, serialProto);
+			SerializableNeFieldHandler field = prototype.getSerializableField(name);
 			pushUpdate(field.createUpdate(value));
 			vertex.onUpdate();
 		} catch (NeException e) {
@@ -381,13 +379,7 @@ public class NeVertexOutbound implements S8FrontVertexOutbound {
 	@Override
 	public <S extends S8ExplicitSerializable> void setExplicitSerializableArrayField(String name, S[] value) {
 		try {
-
-			/* retrieve proto if any */
-			@SuppressWarnings("unchecked")
-			S8ExplicitSerialPrototype<S> serialProto = (value != null && value.length > 0) ? 
-					(S8ExplicitSerialPrototype<S>) value[0].getSerialPrototype() : null;
-
-			ExplicitSerializableArrayNeFieldHandler<S> field = prototype.getSerializableArrayField(name, serialProto);
+			SerializableArrayNeFieldHandler field = prototype.getSerializableArrayField(name);
 			pushUpdate(field.createValue(value));
 			vertex.onUpdate();
 		} catch (NeException e) {
@@ -455,9 +447,6 @@ public class NeVertexOutbound implements S8FrontVertexOutbound {
 
 		setObjectListField(name, list);
 	}
-
-
-
 
 	/* </setters> */
 

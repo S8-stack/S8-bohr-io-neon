@@ -7,6 +7,7 @@ import java.util.List;
 import com.s8.bohr.atom.protocol.BOHR_Types;
 import com.s8.bohr.io.neon.core.BuildScope;
 import com.s8.bohr.io.neon.core.NeObjectTypeFieldsBlock;
+import com.s8.bohr.io.neon.core.NeOutbound;
 import com.s8.bohr.io.neon.fields.NeFieldHandler;
 import com.s8.bohr.io.neon.fields.NeFieldUpdate;
 import com.s8.meta.api.bytes.ByteInflow;
@@ -134,7 +135,9 @@ public class ListNeFieldHandler<T extends S8FrontObject> extends NeFieldHandler 
 		
 
 		@Override
-		public void compose(ByteOutflow outflow) throws IOException {
+		public void publish(NeOutbound outbound, int code, ByteOutflow outflow) throws IOException {
+			publishHeader(code, outflow);
+			
 			if(list != null) {
 				int n = list.size();
 				outflow.putUInt7x(n);
@@ -151,7 +154,7 @@ public class ListNeFieldHandler<T extends S8FrontObject> extends NeFieldHandler 
 
 		@SuppressWarnings("unchecked")
 		@Override
-		public void parse(ByteInflow inflow, BuildScope scope) throws IOException {
+		public void parse(NeOutbound inbound, ByteInflow inflow, BuildScope scope) throws IOException {
 			int n = (int) inflow.getUInt7x();
 			if(n >= 0) {
 				List<String> indices = new ArrayList<String>(n);

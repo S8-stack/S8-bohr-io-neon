@@ -5,6 +5,7 @@ import java.io.IOException;
 import com.s8.bohr.atom.protocol.BOHR_Types;
 import com.s8.bohr.io.neon.core.BuildScope;
 import com.s8.bohr.io.neon.core.NeObjectTypeFieldsBlock;
+import com.s8.bohr.io.neon.core.NeOutbound;
 import com.s8.bohr.io.neon.fields.NeFieldHandler;
 import com.s8.bohr.io.neon.fields.NeFieldUpdate;
 import com.s8.meta.api.bytes.ByteInflow;
@@ -98,9 +99,9 @@ public class Int16ArrayNeFieldHandler extends PrimitiveNeFieldHandler {
 			}
 		}
 		
-
 		@Override
-		public void compose(ByteOutflow outflow) throws IOException {
+		public void publish(NeOutbound outbound, int code, ByteOutflow outflow) throws IOException {
+			publishHeader(code, outflow);
 			if(value != null) {
 				int length = value.length;
 				outflow.putUInt7x(length);
@@ -114,7 +115,7 @@ public class Int16ArrayNeFieldHandler extends PrimitiveNeFieldHandler {
 		}
 
 		@Override
-		public void parse(ByteInflow inflow, BuildScope scope) throws IOException {
+		public void parse(NeOutbound inbound, ByteInflow inflow, BuildScope scope) throws IOException {
 			int length = (int) inflow.getUInt7x();
 			if(length >=0 ) {
 				value = new short[length];

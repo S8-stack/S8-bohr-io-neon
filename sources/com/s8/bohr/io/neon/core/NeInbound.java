@@ -71,7 +71,7 @@ public class NeInbound {
 
 		long typeCode = inflow.getUInt7x();
 		
-		NeObjectTypeHandler prototype = branch.prototypesByCode.get(typeCode);
+		NeObjectTypeHandler prototype = branch.objectTypesByCode.get(typeCode);
 		if(prototype == null) {
 			throw new IOException("Failed to retrieve prototype for code: "+typeCode);
 		}
@@ -117,7 +117,7 @@ public class NeInbound {
 
 		long typeCode = inflow.getUInt7x();
 		
-		NeObjectTypeHandler prototype = branch.prototypesByCode.get(typeCode);
+		NeObjectTypeHandler prototype = branch.objectTypesByCode.get(typeCode);
 		if(prototype == null) {
 			throw new IOException("Failed to retrieve prototype for code: "+typeCode);
 		}

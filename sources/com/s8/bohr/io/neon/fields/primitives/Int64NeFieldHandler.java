@@ -5,6 +5,7 @@ import java.io.IOException;
 import com.s8.bohr.atom.protocol.BOHR_Types;
 import com.s8.bohr.io.neon.core.BuildScope;
 import com.s8.bohr.io.neon.core.NeObjectTypeFieldsBlock;
+import com.s8.bohr.io.neon.core.NeOutbound;
 import com.s8.bohr.io.neon.fields.NeFieldHandler;
 import com.s8.meta.api.bytes.ByteInflow;
 import com.s8.meta.api.bytes.ByteOutflow;
@@ -64,17 +65,19 @@ public class Int64NeFieldHandler extends PrimitiveNeFieldHandler {
 			this.value = value;
 		}
 
-
 		@Override
-		public void compose(ByteOutflow outflow) throws IOException {
+		public void publish(NeOutbound outbound, int code, ByteOutflow outflow) throws IOException {
+			publishHeader(code, outflow);
 			outflow.putInt64(value);
 		}
 
+
 		@Override
-		public void parse(ByteInflow inflow, BuildScope scope) throws IOException {
+		public void parse(NeOutbound inbound, ByteInflow inflow, BuildScope scope) throws IOException {
 			value = inflow.getInt64();
 		}
 
+		
 		@Override
 		public NeFieldHandler getFieldHandler() {
 			return Int64NeFieldHandler.this;
