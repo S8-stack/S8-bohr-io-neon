@@ -8,6 +8,7 @@ import { NeVertex } from './NeVertex.js';
 import { NeObject } from './NeObject.js';
 
 import { jump } from "./NeJump.js";
+import { NeSerialTypeHandler } from 'NeSerialTypeHandler.js';
 
 
 export class NeBranch {
@@ -18,6 +19,19 @@ export class NeBranch {
 	 */
 	requestRunFuncKeyword;
 
+	
+	/**
+	 * @type {Map<string, NeSerialTypeHandler>}
+	 */
+	serialTypesByName = new Map();
+
+
+	/**
+	 * @type {Map<number, NeSerialTypeHandler>}
+	 */
+	serialTypesByCode = new Map();
+
+	
 	/**
 	 * @type {Map<string, NeObjectTypeHandler>}
 	 */
@@ -170,14 +184,39 @@ export class NeBranch {
 	/**
 	 * 
 	 * @param {ByteInflow} inflow 
-	 * @returns {NeObjectTypeHandler}
+	 * @returns {NeSerialTypeHandler}
 	 */
-	declareType(inflow) {
+	declareSerialType(inflow) {
 		let name = inflow.getStringUTF8();
 		let code = inflow.getUInt7x();
 
-		if(this.objectTypesByCode.has(code) || this.objectTypesByName.has(name)){
+		if(this.serialTypesByCode.has(code) || this.serialTypesByName.has(name)){
 			throw "[IO/BOHR_NEON] type alreday declared, for name = "+name;
+		}
+
+		let serialType = new NeSerialTypeHandler(this.branch, name, code);
+
+		// register by name
+		this.serialTypesByName.set(name, serialType);
+
+		// register by code
+		this.serialTypesByCode.set(code, serialType);
+
+		return serialType;
+	}
+	
+
+	/**
+	 * 
+	 * @param {ByteInflow} inflow 
+	 * @returns {NeObjectTypeHandler}
+	 */
+	declareObjectType(inflow) {
+		let name = inflow.getStringUTF8();
+		let code = inflow.getUInt7x();
+
+		if (this.objectTypesByCode.has(code) || this.objectTypesByName.has(name)) {
+			throw "[IO/BOHR_NEON] type alreday declared, for name = " + name;
 		}
 
 		let objectType = new NeObjectTypeHandler(this.branch, name, code);
@@ -191,6 +230,7 @@ export class NeBranch {
 		return objectType;
 	}
 
+	
 
 
 	render(){

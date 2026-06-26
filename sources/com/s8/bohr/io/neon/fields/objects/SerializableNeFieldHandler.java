@@ -85,6 +85,7 @@ public class SerializableNeFieldHandler extends NeFieldHandler {
 				publishHeader(code, outflow);
 				outflow.putUInt8(0x01);
 				outflow.putUInt7x(typeHandler.code);
+				outflow.putUInt7x(value.bytecount());
 				value.serialize(outflow);
 			}
 			else {
@@ -97,10 +98,11 @@ public class SerializableNeFieldHandler extends NeFieldHandler {
 		public void parse(NeOutbound inbound, ByteInflow inflow, BuildScope scope) throws IOException {
 			int props = inflow.getUInt8();
 			if(props != 0) {
-				long code = inflow.getUInt7x();
-				NeSerialTypeHandler typeHandler = inbound.branch.getSerialTypeHandlerByCode(code);
-				if(typeHandler == null) { throw new IOException("Unknown serial type code: " + code); }
-				value = typeHandler.prototype.deserialize(inflow);	
+				long typeCode = inflow.getUInt7x();
+				NeSerialTypeHandler typeHandler = inbound.branch.getSerialTypeHandlerByCode(typeCode);
+				if(typeHandler == null) { throw new IOException("Unknown serial type code: " + typeCode); }
+				long bytecount = inflow.getUInt7x();
+				value = typeHandler.prototype.deserialize(inflow, bytecount);	
 			}
 			else {
 				value = null;

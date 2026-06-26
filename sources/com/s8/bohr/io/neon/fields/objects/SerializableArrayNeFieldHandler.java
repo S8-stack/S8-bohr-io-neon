@@ -65,34 +65,34 @@ public class SerializableArrayNeFieldHandler extends NeFieldHandler {
 	 */
 	public class Update extends NeFieldUpdate {
 
-		private S8Serializable[] value;
+		private S8Serializable[] array;
 		
-		public Update(S8Serializable[] value) {
+		public Update(S8Serializable[] array) {
 			super();
-			this.value = value;
+			this.array = array;
 		}
 		
 		
 		/**
 		 * 
-		 * @param value
+		 * @param array2
 		 * @return
 		 */
-		private boolean checkIfHasDelta(S8Serializable[] value) {
-			if(this.value == null && value == null) {
+		private boolean checkIfHasDelta(S8Serializable[] array2) {
+			if(this.array == null && array2 == null) {
 				return false;
 			}
-			else if((this.value != null && value == null) || (this.value == null && value != null)) {
+			else if((this.array != null && array2 == null) || (this.array == null && array2 != null)) {
 				return true;
 			}
 			else { /* this.value != null && value != null */
-				int nLeft = this.value.length, nRight = value.length;
+				int nLeft = this.array.length, nRight = array2.length;
 				if(nLeft != nRight) {
 					return true;
 				}
 				else {
 					for(int i= 0; i<nLeft; i++) {
-						S8Serializable left = this.value[i], right = value[i];
+						S8Serializable left = this.array[i], right = array2[i];
 						if((left == null && right != null) || (left != null && right == null)) {
 							return true;
 						}
@@ -125,7 +125,7 @@ public class SerializableArrayNeFieldHandler extends NeFieldHandler {
 		 */
 		public boolean setValue(S8Serializable[] value) {
 			if(checkIfHasDelta(value)) {
-				this.value = value;
+				this.array = value;
 				return true;
 			}
 			else {
@@ -137,12 +137,12 @@ public class SerializableArrayNeFieldHandler extends NeFieldHandler {
 		public void publish(NeOutbound outbound, int code, ByteOutflow outflow) throws IOException {
 			
 			
-			if(value != null) {
+			if(array != null) {
 				NeBranch branch = outbound.branch;
-				int n = value.length;
+				int n = array.length;
 				NeSerialTypeHandler[] typeHandlers = new NeSerialTypeHandler[n];
 				for(int i=0; i<n; i++) {
-					S8Serializable serial = value[i];
+					S8Serializable serial = array[i];
 					if(serial != null) {
 						typeHandlers[i] = branch.getSerialTypeHandlerByProto(serial.getSerialPrototype());	
 					}
@@ -154,11 +154,12 @@ public class SerializableArrayNeFieldHandler extends NeFieldHandler {
 
 				outflow.putUInt7x(n);
 				for(int i=0; i<n; i++) { 
-					S8Serializable serial = value[i];
-					if(serial != null) {
+					S8Serializable value = array[i];
+					if(value != null) {
 						outflow.putUInt8(0x01);
 						outflow.putUInt7x(typeHandlers[i].code);
-						value[i].serialize(outflow);		
+						outflow.putUInt7x(value.bytecount());
+						value.serialize(outflow);		
 					}
 					else {
 						outflow.putUInt8(0x00);
@@ -176,22 +177,24 @@ public class SerializableArrayNeFieldHandler extends NeFieldHandler {
 		public void parse(NeOutbound inbound, ByteInflow inflow, BuildScope scope) throws IOException {
 			int length = (int) inflow.getUInt7x();
 			if(length >=0 ) {
-				value = new S8Serializable[length];
+				array = new S8Serializable[length];
 				for(int i=0; i<length; i++) {
 					int props = inflow.getUInt8();
 					if(props != 0) {
 						long code = inflow.getUInt7x();
 						NeSerialTypeHandler typeHandler = inbound.branch.getSerialTypeHandlerByCode(code);
 						if(typeHandler == null) { throw new IOException("Failed to retrieve proto for code = 0x"+Long.toHexString(code)); }
-						value[i] = typeHandler.prototype.deserialize(inflow);	
+						
+						long bytecount = inflow.getUInt7x();
+						array[i] = typeHandler.prototype.deserialize(inflow, bytecount);	
 					}
 					else {
-						value[i] = null;
+						array[i] = null;
 					}
 				}
 			}
 			else {
-				value = null;
+				array = null;
 			}
 		}
 

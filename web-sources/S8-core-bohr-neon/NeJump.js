@@ -6,6 +6,7 @@ import { NeBranch } from "./NeBranch.js";
 import { NeFieldEntry } from "./NeFieldEntry.js";
 import { NeObjectTypeHandler } from "./NeObjectTypeHandler.js";
 import { NeVertex } from "./NeVertex.js";
+import { NeSerialTypeHandler } from "NeSerialTypeHandler.js";
 
 
 
@@ -24,18 +25,25 @@ export const jump = function (branch, inflow) {
 
 const DEBUG_isVerbose = true;
 
-class NeJumpScope {
+export class NeJumpScope {
 
     /**
      * @type {NeBranch}
      */
     branch;
 
-    /**
+	/**
+	 * Object types for which this jump is waiting loading completion
+	 * @type {Map<number, NeSerialTypeHandlerLoading>}
+	 */
+	serialTypeLoadings = new Map();
+
+	
+	/**
      * Object types for which this jump is waiting loading completion
      * @type {Map<number, NeObjectTypeHandlerLoading>}
      */
-    typeLoadings = new Map();
+    objectTypeLoadings = new Map();
 
 
     /**
@@ -61,6 +69,23 @@ class NeJumpScope {
         this.branch = branch;
     }
 
+	
+	/**
+	 * @param {Number} typeCode
+	 * @returns {NeSerialTypeHandlerLoading}
+	 */
+	getSerialTypeLoading(typeCode){
+		let loading = this.serialTypeLoadings.get(typeCode);
+		if(!loading){
+			const typeHandler = this.branch.serialTypesByCode.get(typeCode);
+			loading = new NeSerialTypeHandlerLoading(this, typeHandler);
+			this.serialTypeLoadings.set(typeCode, loading);
+		}
+		return loading;
+	}
+	
+	
+	
     /**
      * 
      * @param {ByteInflow} inflow 
@@ -96,7 +121,7 @@ class NeJumpScope {
      * @param {Function} onBuilt
      */
     consume_DECLARE_TYPE(inflow) {
-        let objectType = this.branch.declareType(inflow);
+        let objectType = this.branch.declareObjectType(inflow);
 
         if(DEBUG_isVerbose){
             console.log("[I/O-BOHR-NEON] Jump : declare type: "+objectType.getTargetClassPathname());
@@ -104,7 +129,7 @@ class NeJumpScope {
 
         /* append to type loadings */
         let typeLoading = new NeObjectTypeHandlerLoading(this, objectType);
-        this.typeLoadings.set(objectType.code, typeLoading);
+        this.objectTypeLoadings.set(objectType.code, typeLoading);
 
         // immediately trigger loading
         typeLoading.load();
@@ -129,7 +154,7 @@ class NeJumpScope {
 
         /* test if a type loading is in progress */
         if(!objectType.isClassLoaded){
-            let typeLoading = this.typeLoadings.get(typeCode);
+            let typeLoading = this.objectTypeLoadings.get(typeCode);
             if (typeLoading != undefined) {
                 /* will ultimately trigger object instantiation */
                 typeLoading.addInstantiable(createObjectHandler);
@@ -176,7 +201,14 @@ class NeJumpScope {
 
     areAllTypesLoadingsTerminated() {
         let areTerminated = true;
-        this.typeLoadings.forEach(loading => {
+       
+		/* serial types */
+		this.serialTypeLoadings.forEach(loading => {
+			if (!loading.isTerminated) { areTerminated = false; }
+		});
+			   
+		/* object types */
+		this.objectTypeLoadings.forEach(loading => {
             if (!loading.isTerminated) { areTerminated = false; }
         });
         return areTerminated;
@@ -202,6 +234,153 @@ class NeJumpScope {
         }
     }
 }
+
+
+
+
+class NeSerialTypeHandlerLoading {
+
+
+    /**
+     * @type {NeJumpScope}
+     */
+    jump;
+
+
+    /**
+     * @type { NeSerialTypeHandler }
+     */
+    typeHandler;
+
+
+
+    /**
+     * @type { NeSerialFieldValueHandler[] }
+     */
+    settables = new Array();
+
+
+	isLoading = false;
+
+    /**
+     * 0 = unresolved, 1 = loading-in-progres, 2 = building, 3 = built
+     * @type {boolean}
+     */
+    isLoaded = false;
+
+
+    isTerminated = false;
+
+    constructor(jump, typeHandler) {
+        this.jump = jump;
+        this.typeHandler = typeHandler;
+    }
+
+    /**
+     * Can only be launched by a consume_DECLARE_TYPE statement
+     * @param {NeJumpScope} jump 
+     */
+    load() {
+
+        /* unresolved */
+        if (!this.isLoading && !this.isLoaded && !this.typeHandler.isClassLoaded) {
+
+			this.isLoading = true;
+			
+            // so that jump can track loadings
+            this.jump.objectTypeLoadings.set(this.code, this);
+
+            let _this = this;
+            let typeHandler = _this.typeHandler;
+
+            let onClassLoaded = function (_class) {
+
+                // handler
+                typeHandler.setClass(_class);
+
+                // set as loaded
+                _this.isLoaded = true;
+
+                /* set what's missing */
+                _this.settables.forEach(handler => handler.setFieldValue(typeHandler));
+
+                _this.isTerminated = true;
+
+                /* try to trigger build */
+                _this.jump.build();
+				
+				_this.isLoading = false;
+            }
+
+            // trigger loading
+            import(typeHandler.getTargetClassPathname()).
+                then(module => onClassLoaded(module[typeHandler.classname])).
+                catch(function (reason) {
+                    console.error(`[NEON] Failed to load: ${typeHandler.getTargetClassPathname()}, 
+                        due to:-->\n ${reason.valueOf()}
+                        stack:-->\n ${reason.stack}
+                        `);
+                });
+        }
+        else if (this.typeHandler.isClassLoaded) {
+            this.isLoaded = true;
+            this.isTerminated = true;
+        }
+    }
+
+    /**
+     * 
+     * @param {NeSerialFieldValueHandler} fieldValueHandler 
+     */
+    addSettable(fieldValueHandler) {
+        if (!this.isLoaded) {
+            this.settables.push(fieldValueHandler);
+        }
+        else {
+            fieldValueHandler.setFieldValue(this.typeHandler);
+        }
+    }
+
+}
+
+
+
+/**
+ * 
+ */
+export class NeSerialFieldValueHandler {
+
+    /**
+     * @type {NeFieldEntry}
+     */
+    entry;
+
+    
+    /**
+     * @type {ByteInflow}
+     */
+    localInflow;
+
+
+    /**
+     *  
+     * @param {NeFieldEntry} entry 
+     * @param {ByteInflow} localInflow 
+     */
+    constructor(entry, localInflow) {
+        this.entry = entry;
+        this.localInflow = localInflow;
+    }
+
+
+	/**
+	 * @param {NeSerialTypeHandler} type 
+	 */
+    setFieldValue(type) {
+		this.entry.value = type.deserializer.apply(this.localInflow);
+    }
+}
+
 
 
 
@@ -251,7 +430,7 @@ class NeObjectTypeHandlerLoading {
         if (!this.isLoaded && !this.typeHandler.isClassLoaded) {
 
             // so that jump can track loadings
-            this.jump.typeLoadings.set(this.code, this);
+            this.jump.objectTypeLoadings.set(this.code, this);
 
             let _this = this;
             let typeHandler = _this.typeHandler;
@@ -304,6 +483,10 @@ class NeObjectTypeHandlerLoading {
     }
 
 }
+
+
+
+
 
 
 

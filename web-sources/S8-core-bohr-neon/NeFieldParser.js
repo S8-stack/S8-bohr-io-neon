@@ -6,6 +6,8 @@ import { BOHR_Types } from "/S8-core-bohr-atom/BOHR_Protocol.js";
 import { NeFieldEntry } from "./NeFieldEntry.js";
 import { NeVertex } from "./NeVertex.js";
 import { getS8Deserializer } from "./NeS8ExplicitDeserializer.js";
+import { NeBranch } from "NeBranch.js";
+import { NeJumpScope, NeSerialFieldValueHandler } from "NeJump.js";
 
 
 
@@ -60,7 +62,7 @@ export class NeFieldParser {
             /* </structure> */
 
             /* <bytes> */
-            case BOHR_Types.SERIAL_EXPLICIT: return new S8SerializableNeFieldParser(inflow);
+            case BOHR_Types.SERIAL: return new S8SerializableNeFieldParser(inflow);
             /* </bytes> */
 
 
@@ -182,6 +184,7 @@ class Bool8NeFieldParser extends PrimitiveNeFieldParser {
 
     /**
      * 
+	 * @param {NeBranch} branch 
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
@@ -602,30 +605,51 @@ class S8SerializableNeFieldParser extends PrimitiveNeFieldParser {
 
 
     /**
-     * @type{function(ByteInflow)}
-     */
-    deserializer;
-
-
-    /**
      * 
-     * @param {ByteInflow} inflow 
      */
-    constructor(inflow) {
+    constructor() {
         super();
-        this.deserializer = getS8Deserializer(inflow);
     }
 
     /**
-    * 
-    * @param {ByteInflow} inflow 
-    * @returns {NeFieldEntry}
-    */
-    retrieveValue(inflow) {
-        let value = this.deserializer(inflow);
-
-        // index can be null
-        return new NeFieldEntry(this, value);
+     * 
+	 * @param {NeJumpScope} jump 
+     * @param {ByteInflow} inflow 
+     * @returns {NeFieldEntry}
+     */
+    retrieveValue(jump, inflow) {
+		
+		const props = inflow.getUInt8();
+		
+		if(props != 0x00){
+			const typeCode = inflow.getUInt7x();
+			
+			const serialType = jump.branch.serialTypesByCode.get(typeCode);
+			if(serialType == null){ throw "Unknown serial type for code : "+code+ " at field: "+this.name; }
+			
+			const bytecount = inflow.getUInt7x();
+			
+		
+			if(serialType.isClassLoaded){
+				const value = serialType.deserializer.apply(inflow);
+				return new NeFieldEntry(this, value);
+			}
+			else{
+				const entry = new NeFieldEntry(this, null);
+				const localInflow = inflow.getSubFlow(bytecount);
+				
+				const serialTypeLoading = jump.getSerialTypeLoading(typeCode);
+				serialTypeLoading.addSettable(new NeSerialFieldValueHandler(entry, localInflow));
+				
+				/* immediately start loading */
+				serialTypeLoading.load();
+				
+				return entry;
+			}
+		}
+		else {
+			return new NeFieldEntry(this, null);
+		}
     }
 }
 

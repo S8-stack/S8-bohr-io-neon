@@ -3,8 +3,8 @@
     "baseUrl": "./",
     "paths": {
       "/S8-api/*": [ "../../../S8-api/web-sources/S8-api/*" ],
-      "/S8-core-bohr-atom/*": [ "../../../S8-core-bohr-atom/web-sources/S8-core-bohr-atom/*" ],
-      "/S8-core-io-bytes/*": [ "../../../S8-core-io-bytes/web-sources/S8-core-io-bytes/*" ]
+      "/S8-core-bohr-atom/*": [ "../../../S8-bohr-protocol/web-sources/S8-core-bohr-atom/*" ],
+      "/S8-core-io-bytes/*": [ "../../../S8-base-io-bytes/web-sources/S8-core-io-bytes/*" ]
     }
   }
 }
