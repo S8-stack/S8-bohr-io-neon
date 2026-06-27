@@ -6,7 +6,7 @@ import { NeBranch } from "./NeBranch.js";
 import { NeFieldEntry } from "./NeFieldEntry.js";
 import { NeObjectTypeHandler } from "./NeObjectTypeHandler.js";
 import { NeVertex } from "./NeVertex.js";
-import { NeSerialTypeHandler } from "NeSerialTypeHandler.js";
+import { NeSerialTypeHandler } from "./NeSerialTypeHandler.js";
 
 
 

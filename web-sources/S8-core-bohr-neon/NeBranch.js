@@ -8,7 +8,7 @@ import { NeVertex } from './NeVertex.js';
 import { NeObject } from './NeObject.js';
 
 import { jump } from "./NeJump.js";
-import { NeSerialTypeHandler } from 'NeSerialTypeHandler.js';
+import { NeSerialTypeHandler } from './NeSerialTypeHandler.js';
 
 
 export class NeBranch {

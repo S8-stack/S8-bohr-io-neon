@@ -6,8 +6,8 @@ import { BOHR_Types } from "/S8-core-bohr-atom/BOHR_Protocol.js";
 import { NeFieldEntry } from "./NeFieldEntry.js";
 import { NeVertex } from "./NeVertex.js";
 import { getS8Deserializer } from "./NeS8ExplicitDeserializer.js";
-import { NeBranch } from "NeBranch.js";
-import { NeJumpScope, NeSerialFieldValueHandler } from "NeJump.js";
+import { NeBranch } from "./NeBranch.js";
+import { NeJumpScope, NeSerialFieldValueHandler } from "./NeJump.js";
 
 
 
