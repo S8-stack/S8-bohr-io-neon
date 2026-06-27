@@ -32,7 +32,7 @@ import com.s8.bohr.io.neon.fields.primitives.UInt64NeFieldHandler;
 import com.s8.bohr.io.neon.fields.primitives.UInt8NeFieldHandler;
 import com.s8.meta.api.front.S8FrontObject;
 import com.s8.meta.api.front.S8FrontVertexOutbound;
-import com.s8.meta.api.serial.S8ExplicitSerializable;
+import com.s8.meta.api.serial.S8Serializable;
 
 
 /**
@@ -364,7 +364,7 @@ public class NeVertexOutbound implements S8FrontVertexOutbound {
 
 
 	@Override
-	public <S extends S8ExplicitSerializable> void setSerializableField(String name, S value)  {
+	public <S extends S8Serializable> void setSerializableField(String name, S value)  {
 		try {
 			SerializableNeFieldHandler field = prototype.getSerializableField(name);
 			pushUpdate(field.createUpdate(value));
@@ -377,7 +377,7 @@ public class NeVertexOutbound implements S8FrontVertexOutbound {
 
 
 	@Override
-	public <S extends S8ExplicitSerializable> void setExplicitSerializableArrayField(String name, S[] value) {
+	public <S extends S8Serializable> void setSerializableArrayField(String name, S[] value) {
 		try {
 			SerializableArrayNeFieldHandler field = prototype.getSerializableArrayField(name);
 			pushUpdate(field.createValue(value));
@@ -388,16 +388,16 @@ public class NeVertexOutbound implements S8FrontVertexOutbound {
 	}
 	
 	@Override
-	public <S extends S8ExplicitSerializable> void setExplicitSerializableArrayField(String name, List<S> value) {
+	public <S extends S8Serializable> void setSerializableArrayField(String name, List<S> value) {
 		if(value != null && value.size() > 0) {
 			Class<?> type = value.get(0).getSerialPrototype().getSerialType();
 			@SuppressWarnings("unchecked")
 			S[] array = (S[]) Array.newInstance(type, value.size());
 			value.toArray(array);
-			setExplicitSerializableArrayField(name, array);
+			setSerializableArrayField(name, array);
 		}
 		else {
-			setExplicitSerializableArrayField(name, (S[]) null);
+			setSerializableArrayField(name, (S[]) null);
 		}
 	}
 
