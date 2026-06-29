@@ -122,7 +122,7 @@ export class NeFieldParser {
 
             case BOHR_Types.STRING_UTF8: return new StringUTF8ArrayNeFieldParser();
 
-            case BOHR_Types.SERIAL_EXPLICIT: return new S8SerializableArrayNeFieldParser(inflow);
+            case BOHR_Types.SERIAL: return new S8SerializableArrayNeFieldParser(inflow);
 
             case BOHR_Types.S8OBJECT: return new S8ObjectArrayNeFieldParser();
 
@@ -184,11 +184,11 @@ class Bool8NeFieldParser extends PrimitiveNeFieldParser {
 
     /**
      * 
-	 * @param {NeBranch} branch 
+     * @param {NeJumpScope} jump
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         return new NeFieldEntry(this, inflow.getBool8());
     }
 
@@ -198,10 +198,11 @@ class Bool8ArrayNeFieldParser extends PrimitiveNeFieldParser {
 
     /**
      * 
+     * @param {NeJumpScope} jump
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         let length = inflow.getUInt7x();
         if (length >= 0) {
             let array = new Array(length);
@@ -220,10 +221,11 @@ class UInt8NeFieldParser extends PrimitiveNeFieldParser {
 
     /**
      * 
+     * @param {NeJumpScope} jump
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         return new NeFieldEntry(this, inflow.getUInt8());
     }
 }
@@ -233,10 +235,11 @@ class UInt8ArrayNeFieldParser extends PrimitiveNeFieldParser {
 
     /**
      * 
+     * @param {NeJumpScope} jump
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         let length = inflow.getUInt7x();
         if (length >= 0) {
             let array = new Uint8Array(length);
@@ -254,10 +257,11 @@ class UInt16NeFieldParser extends PrimitiveNeFieldParser {
 
     /**
      * 
+     * @param {NeJumpScope} jump
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         return new NeFieldEntry(this, inflow.getUInt16());
     }
 }
@@ -267,10 +271,11 @@ class UInt16ArrayNeFieldParser extends PrimitiveNeFieldParser {
 
     /**
      * 
+     * @param {NeJumpScope} jump
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         let length = inflow.getUInt7x();
         if (length >= 0) {
             let array = new Uint16Array(length);
@@ -288,10 +293,11 @@ class UInt32NeFieldParser extends PrimitiveNeFieldParser {
 
     /**
      * 
+     * @param {NeJumpScope} jump
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         return new NeFieldEntry(this, inflow.getUInt32());
     }
 }
@@ -301,10 +307,11 @@ class UInt32ArrayNeFieldHandler extends PrimitiveNeFieldParser {
 
     /**
      * 
+     * @param {NeJumpScope} jump
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         let length = inflow.getUInt7x();
         if (length >= 0) {
             let array = new Uint32Array(length);
@@ -322,10 +329,11 @@ class UInt64NeFieldParser extends PrimitiveNeFieldParser {
 
     /**
      * 
+     * @param {NeJumpScope} jump
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         return new NeFieldEntry(this, inflow.getUInt64());
     }
 }
@@ -335,10 +343,11 @@ class UInt64ArrayNeFieldParser extends PrimitiveNeFieldParser {
 
     /**
      * 
+     * @param {NeJumpScope} jump
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         let length = inflow.getUInt7x();
         if (length >= 0) {
             let array = new Array(length);
@@ -356,10 +365,11 @@ class Int8NeFieldParser extends PrimitiveNeFieldParser {
 
     /**
      * 
+     * @param {NeJumpScope} jump
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         return new NeFieldEntry(this, inflow.getInt8());
     }
 }
@@ -370,10 +380,11 @@ class Int8ArrayNeFieldHandler extends PrimitiveNeFieldParser {
 
     /**
      * 
+     * @param {NeJumpScope} jump
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         let length = inflow.getUInt7x();
         if (length >= 0) {
             let array = new Int8Array(length);
@@ -391,10 +402,11 @@ class Int16NeFieldParser extends PrimitiveNeFieldParser {
 
     /**
      * 
+     * @param {NeJumpScope} jump
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         return new NeFieldEntry(this, inflow.getInt16());
     }
 }
@@ -404,10 +416,11 @@ class Int16ArrayNeFieldParser extends PrimitiveNeFieldParser {
 
     /**
      * 
+     * @param {NeJumpScope} jump
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         let length = inflow.getUInt7x();
         if (length >= 0) {
             let array = new Int16Array(length);
@@ -425,10 +438,11 @@ class Int32NeFieldParser extends PrimitiveNeFieldParser {
 
     /**
      * 
+     * @param {NeJumpScope} jump
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         return new NeFieldEntry(this, inflow.getInt32());
     }
 }
@@ -438,10 +452,11 @@ class Int32ArrayNeFieldParser extends PrimitiveNeFieldParser {
 
     /**
      * 
+     * @param {NeJumpScope} jump
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         let length = inflow.getUInt7x();
         if (length >= 0) {
             let array = new Int32Array(length);
@@ -459,10 +474,11 @@ class Int64NeFieldParser extends PrimitiveNeFieldParser {
 
     /**
      * 
+     * @param {NeJumpScope} jump
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         return new NeFieldEntry(this, inflow.getInt64());
     }
 }
@@ -472,10 +488,11 @@ class Int64ArrayNeFieldParser extends PrimitiveNeFieldParser {
 
     /**
      * 
+     * @param {NeJumpScope} jump
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         let length = inflow.getUInt7x();
         if (length >= 0) {
             let array = new Array(length);
@@ -495,10 +512,11 @@ class Float32NeFieldParser extends PrimitiveNeFieldParser {
 
     /**
      * 
+     * @param {NeJumpScope} jump
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         return new NeFieldEntry(this, inflow.getFloat32());
     }
 }
@@ -508,10 +526,11 @@ class Float32ArrayNeFieldParser extends PrimitiveNeFieldParser {
 
     /**
      * 
+     * @param {NeJumpScope} jump
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         let length = inflow.getUInt7x();
         if (length >= 0) {
             let array = new Float32Array(length);
@@ -529,10 +548,11 @@ class Float64NeFieldParser extends PrimitiveNeFieldParser {
 
     /**
      * 
+     * @param {NeJumpScope} jump
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jumps, inflow) {
         return new NeFieldEntry(this, inflow.getFloat64());
     }
 }
@@ -544,10 +564,11 @@ class Float64ArrayNeFieldParser extends PrimitiveNeFieldParser {
 
     /**
      * 
+     * @param {NeJumpScope} jump
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jumps, inflow) {
         let length = inflow.getUInt7x();
         if (length >= 0) {
             let array = new Float64Array(length);
@@ -566,10 +587,11 @@ class StringUTF8NeFieldParser extends PrimitiveNeFieldParser {
 
     /**
      * 
+     * @param {NeJumpScope} jump
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         return new NeFieldEntry(this, inflow.getStringUTF8());
     }
 }
@@ -581,10 +603,11 @@ class StringUTF8ArrayNeFieldParser extends PrimitiveNeFieldParser {
 
     /**
      * 
+     * @param {NeJumpScope} jump
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         let length = inflow.getUInt7x();
         if (length >= 0) {
             let array = new Array(length);
@@ -613,43 +636,43 @@ class S8SerializableNeFieldParser extends PrimitiveNeFieldParser {
 
     /**
      * 
-	 * @param {NeJumpScope} jump 
+     * @param {NeJumpScope} jump 
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry}
      */
     retrieveValue(jump, inflow) {
-		
-		const props = inflow.getUInt8();
-		
-		if(props != 0x00){
-			const typeCode = inflow.getUInt7x();
-			
-			const serialType = jump.branch.serialTypesByCode.get(typeCode);
-			if(serialType == null){ throw "Unknown serial type for code : "+code+ " at field: "+this.name; }
-			
-			const bytecount = inflow.getUInt7x();
-			
-		
-			if(serialType.isClassLoaded){
-				const value = serialType.deserializer.apply(inflow);
-				return new NeFieldEntry(this, value);
-			}
-			else{
-				const entry = new NeFieldEntry(this, null);
-				const localInflow = inflow.getSubFlow(bytecount);
-				
-				const serialTypeLoading = jump.getSerialTypeLoading(typeCode);
-				serialTypeLoading.addSettable(new NeSerialFieldValueHandler(entry, localInflow));
-				
-				/* immediately start loading */
-				serialTypeLoading.load();
-				
-				return entry;
-			}
-		}
-		else {
-			return new NeFieldEntry(this, null);
-		}
+
+        const props = inflow.getUInt8();
+
+        if (props != 0x00) {
+            const typeCode = inflow.getUInt7x();
+
+            const serialType = jump.branch.serialTypesByCode.get(typeCode);
+            if (serialType == null) { throw "Unknown serial type for code : " + code + " at field: " + this.name; }
+
+            const bytecount = inflow.getUInt7x();
+
+
+            if (serialType.isClassLoaded) {
+                const value = serialType.deserialFunc.apply(inflow);
+                return new NeFieldEntry(this, value);
+            }
+            else {
+                const entry = new NeFieldEntry(this, null);
+                const localInflow = inflow.getSubFlow(bytecount);
+
+                const serialTypeLoading = jump.getSerialTypeLoading(typeCode);
+                serialTypeLoading.addSettable(new NeSerialFieldValueHandler(val => { entry.value = val; }, localInflow));
+
+                /* immediately start loading */
+                serialTypeLoading.load();
+
+                return entry;
+            }
+        }
+        else {
+            return new NeFieldEntry(this, null);
+        }
     }
 }
 
@@ -657,27 +680,52 @@ class S8SerializableNeFieldParser extends PrimitiveNeFieldParser {
 
 class S8SerializableArrayNeFieldParser extends PrimitiveNeFieldParser {
 
-    /**
-       * @type{function(ByteInflow)}
-       */
-    deserializer;
 
-    constructor(inflow) {
+    constructor() {
         super();
-        this.deserializer = getS8Deserializer(inflow);
     }
 
 
     /**
      * 
+     * @param {NeJumpScope} jump 
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry} 
      */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         let length = inflow.getUInt7x();
         if (length >= 0) {
             let array = new Array(length);
-            for (let i = 0; i < length; i++) { array[i] = this.deserializer(inflow); }
+            for (let i = 0; i < length; i++) {
+
+                const props = inflow.getUInt8();
+
+                if (props != 0x00) {
+                    const typeCode = inflow.getUInt7x();
+
+                    const serialType = jump.branch.serialTypesByCode.get(typeCode);
+                    if (serialType == null) { throw "Unknown serial type for code : " + code + " at field: " + this.name; }
+
+                    const bytecount = inflow.getUInt7x();
+
+
+                    if (serialType.isClassLoaded) {
+                        array[i] = serialType.deserialFunc.apply(inflow);
+                    }
+                    else {
+                        const localInflow = inflow.getSubFlow(bytecount);
+
+                        const serialTypeLoading = jump.getSerialTypeLoading(typeCode);
+                        serialTypeLoading.addSettable(new NeSerialFieldValueHandler(val => { array[i] = val; }, localInflow));
+
+                        /* immediately start loading */
+                        serialTypeLoading.load();
+                    }
+                }
+                else {
+                    array[i] = null;
+                }
+            }
             return new NeFieldEntry(this, array);
         }
         else {
@@ -691,10 +739,11 @@ class S8ObjectNeFieldParser extends NeFieldParser {
 
     /**
     * 
+    * @param {NeJumpScope} jump
     * @param {ByteInflow} inflow 
     * @returns {NeFieldEntry}
     */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         let index = inflow.getStringUTF8();
         // index can be null
         return new NeFieldEntry(this, index);
@@ -719,10 +768,11 @@ class S8ObjectArrayNeFieldParser extends NeFieldParser {
 
     /**
     * 
+    * @param {NeJumpScope} jump
     * @param {ByteInflow} inflow 
     * @returns {NeFieldEntry}
     */
-    retrieveValue(inflow) {
+    retrieveValue(jump, inflow) {
         let length = inflow.getUInt7x();
         if (length >= 0) {
             let indices = new Array(length);
@@ -736,10 +786,10 @@ class S8ObjectArrayNeFieldParser extends NeFieldParser {
 
 
     /**
-    * 
-    * @param {NeVertex} vertex 
-    * @param {string[]} index 
-    */
+     * 
+     * @param {NeVertex} vertex 
+     * @param {string[]} index 
+     */
     setValue(vertex, indices) {
         let branch = vertex.branch;
         let object = vertex.object;

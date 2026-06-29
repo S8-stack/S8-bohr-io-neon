@@ -194,7 +194,7 @@ export class NeBranch {
 			throw "[IO/BOHR_NEON] type alreday declared, for name = "+name;
 		}
 
-		let serialType = new NeSerialTypeHandler(this.branch, name, code);
+		let serialType = new NeSerialTypeHandler(this, name, code);
 
 		// register by name
 		this.serialTypesByName.set(name, serialType);
@@ -219,7 +219,7 @@ export class NeBranch {
 			throw "[IO/BOHR_NEON] type alreday declared, for name = " + name;
 		}
 
-		let objectType = new NeObjectTypeHandler(this.branch, name, code);
+		let objectType = new NeObjectTypeHandler(this, name, code);
 
 		// register by name
 		this.objectTypesByName.set(name, objectType);

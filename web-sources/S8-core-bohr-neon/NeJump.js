@@ -148,7 +148,7 @@ export class NeJumpScope {
         /** @type {NeObjectTypeHandler} */
         let objectType = this.branch.objectTypesByCode.get(typeCode);
 
-        let entries = objectType.consumeEntries(inflow);
+        let entries = objectType.consumeEntries(this, inflow);
 
         let createObjectHandler = new CreateNeObjectHandler(id, entries);
 
@@ -181,7 +181,7 @@ export class NeJumpScope {
         let id = inflow.getStringUTF8();
         let vertex = this.branch.getVertex(id);
         let objectType = vertex.type;
-        let entries = objectType.consumeEntries(inflow);
+        let entries = objectType.consumeEntries(this, inflow);
 
         let updateObjectHandler = new UpdateNeObjectHandler(id, entries);
 
@@ -351,9 +351,9 @@ class NeSerialTypeHandlerLoading {
 export class NeSerialFieldValueHandler {
 
     /**
-     * @type {NeFieldEntry}
+     * @type {function}
      */
-    entry;
+    setFunc;
 
     
     /**
@@ -364,11 +364,11 @@ export class NeSerialFieldValueHandler {
 
     /**
      *  
-     * @param {NeFieldEntry} entry 
+     * @param {function} setFunc 
      * @param {ByteInflow} localInflow 
      */
-    constructor(entry, localInflow) {
-        this.entry = entry;
+    constructor(setFunc, localInflow) {
+        this.setFunc = setFunc;
         this.localInflow = localInflow;
     }
 
@@ -377,7 +377,7 @@ export class NeSerialFieldValueHandler {
 	 * @param {NeSerialTypeHandler} type 
 	 */
     setFieldValue(type) {
-		this.entry.value = type.deserializer.apply(this.localInflow);
+       this.setFunc(type.deserialFunc(this.localInflow));
     }
 }
 

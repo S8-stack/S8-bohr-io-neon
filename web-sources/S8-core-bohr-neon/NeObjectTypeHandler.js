@@ -38,6 +38,7 @@ import { NeBranch } from "./NeBranch.js";
 import { NeFieldEntry } from "./NeFieldEntry.js";
 import { NeObject } from "./NeObject.js";
 import { RawNeProvider } from "/S8-core-bohr-neon/NeProvider.js";
+import { NeJumpScope } from "./NeJump.js";
 
 
 
@@ -214,17 +215,18 @@ export class NeObjectTypeHandler {
 
     /**
      * 
+     * @param {NeJumpScope} jump 
      * @param {ByteInflow} inflow 
      * @returns {NeFieldEntry[]}
      */
-    consumeEntries(inflow) {
+    consumeEntries(jump, inflow) {
         let entries = new Array();
         let code;
         while ((code = inflow.getUInt8()) != BOHR_Keywords.CLOSE_NODE) {
             switch (code) {
                 case BOHR_Keywords.DECLARE_FIELD: this.consume_DECLARE_FIELD(inflow); break;
-				case BOHR_Keywords.DECLARE_SERIAL_TYPE: this.consume_DECLARE_SERIAL_TYPE(branch, inflow); break;
-				case BOHR_Keywords.SET_VALUE: this.consume_SET_VALUE(entries, inflow); break;
+				case BOHR_Keywords.DECLARE_SERIAL_TYPE: this.consume_DECLARE_SERIAL_TYPE(inflow); break;
+				case BOHR_Keywords.SET_VALUE: this.consume_SET_VALUE(entries, jump, inflow); break;
                 default: throw "Code not supported while crawiling node definition: " + code;
             }
         }
@@ -259,22 +261,22 @@ export class NeObjectTypeHandler {
 	
 
 	/**
-	 * @param {NeBranch} branch 
 	 * @param {ByteInflow} inflow 
 	 */
-	consume_DECLARE_SERIAL_TYPE(branch, inflow) {
-		branch.declareSerialType(inflow);
+	consume_DECLARE_SERIAL_TYPE(inflow) {
+		this.branch.declareSerialType(inflow);
 	}
 
 
     /**
      * @param {NeFieldEntry[]} entries 
+     * @param {NeJumpScope} jump 
      * @param {ByteInflow} inflow 
      */
-    consume_SET_VALUE(entries, inflow) {
+    consume_SET_VALUE(entries, jump, inflow) {
         let fieldCode = inflow.getUInt8();
         let fieldParser = this.fieldParsers[fieldCode];
-        entries.push(fieldParser.retrieveValue(inflow));
+        entries.push(fieldParser.retrieveValue(jump, inflow));
     }
 
 

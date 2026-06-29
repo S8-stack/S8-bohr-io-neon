@@ -50,7 +50,7 @@ export class NeSerialTypeHandler {
 	/**
 	 * @type {function}
 	 */
-	deserializer = null;
+	deserialFunc = null;
 
     /**
      * 
@@ -108,8 +108,8 @@ export class NeSerialTypeHandler {
 		const descriptor = Object.getOwnPropertyDescriptor(_class, "deserialize");
 		if (descriptor == undefined) { throw this.classname + " is missing a deserialize static method."; }
 
-		this.deserializer = descriptor.value;
-		if (typeof this.deserializer !== 'function') { throw this.classname + " : deserialize MUST be a static method."; }
+		this.deserialFunc = descriptor.value;
+		if (typeof this.deserialFunc !== 'function') { throw this.classname + " : deserialize MUST be a static method."; }
     }
 
 
