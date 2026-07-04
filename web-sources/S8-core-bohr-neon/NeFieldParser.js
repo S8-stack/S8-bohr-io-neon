@@ -654,7 +654,7 @@ class S8SerializableNeFieldParser extends PrimitiveNeFieldParser {
 
 
             if (serialType.isClassLoaded) {
-                const value = serialType.deserialFunc.apply(inflow);
+                const value = serialType.deserialFunc(inflow);
                 return new NeFieldEntry(this, value);
             }
             else {
@@ -710,7 +710,7 @@ class S8SerializableArrayNeFieldParser extends PrimitiveNeFieldParser {
 
 
                     if (serialType.isClassLoaded) {
-                        array[i] = serialType.deserialFunc.apply(inflow);
+                        array[i] = serialType.deserialFunc(inflow);
                     }
                     else {
                         const localInflow = inflow.getSubFlow(bytecount);
