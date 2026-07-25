@@ -19,10 +19,8 @@ public class AircraftRotor extends S8FrontObject {
 		super(branch, "Aircraft-rotor");
 
 		vertex.inbound().setFloat32Method("pitch", (flow, p) -> {
-			flow.runBlock(0, ()-> {
-				vertex.outbound().setFloat64Field("pitch^2", p*p);
+			vertex.outbound().setFloat64Field("pitch^2", p*p);
 				//vertex.outbound().setFloat64Field("pitch*radius", p * vertex.outbound().getFloat64Field("radius"));
-			});
 			flow.refresh();
 		});
 
