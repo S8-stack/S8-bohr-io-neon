@@ -9,7 +9,7 @@ import com.s8.bohr.io.neon.core.NeBranch;
 import com.s8.bohr.io.neon.core.NeObjectTypeMethodsBlock;
 import com.s8.bohr.io.neon.methods.NeMethod;
 import com.s8.meta.api.bytes.ByteInflow;
-import com.s8.meta.api.flow.S8AsyncFlow;
+import com.s8.meta.api.flow.S8SyncFlow;
 import com.s8.meta.api.flow.S8FlowException;
 import com.s8.meta.api.front.S8FrontObject;
 import com.s8.meta.api.front.functions.S8FrontFunction;
@@ -46,7 +46,7 @@ public class ListNeMethod<T extends S8FrontObject> extends NeMethod {
 
 	@SuppressWarnings("unchecked")
 	@Override
-	public void run(NeBranch branch, S8AsyncFlow flow, ByteInflow inflow, S8FrontFunction function) throws IOException, S8FlowException {
+	public void run(NeBranch branch, S8SyncFlow flow, ByteInflow inflow, S8FrontFunction function) throws IOException, S8FlowException {
 		List<T> list = null;
 		int length = (int) inflow.getUInt7x();
 		if(length >= 0) {

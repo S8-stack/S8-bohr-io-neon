@@ -3,7 +3,7 @@ package com.s8.bohr.io.neon.providers;
 import java.io.IOException;
 
 import com.s8.bohr.io.neon.core.NeObjectTypeProvidersBlock;
-import com.s8.meta.api.flow.S8AsyncFlow;
+import com.s8.meta.api.flow.S8SyncFlow;
 import com.s8.meta.api.flow.S8FlowException;
 import com.s8.meta.api.flow.delivery.S8WebResourceGenerator;
 
@@ -54,6 +54,6 @@ public abstract class NeProvider {
 	 * @throws IOException
 	 * @throws S8FlowException 
 	 */
-	public abstract void run(S8AsyncFlow delivery, S8WebResourceGenerator function) throws IOException, S8FlowException;
+	public abstract void run(S8SyncFlow delivery, S8WebResourceGenerator function) throws IOException, S8FlowException;
 	
 }

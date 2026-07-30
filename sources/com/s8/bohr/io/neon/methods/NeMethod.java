@@ -31,7 +31,7 @@ import com.s8.bohr.io.neon.methods.primitives.UInt64NeMethod;
 import com.s8.bohr.io.neon.methods.primitives.UInt8NeMethod;
 import com.s8.bohr.io.neon.methods.zero.VoidNeMethod;
 import com.s8.meta.api.bytes.ByteInflow;
-import com.s8.meta.api.flow.S8AsyncFlow;
+import com.s8.meta.api.flow.S8SyncFlow;
 import com.s8.meta.api.flow.S8FlowException;
 import com.s8.meta.api.front.functions.S8FrontFunction;
 
@@ -81,7 +81,7 @@ public abstract class NeMethod {
 	 * @throws IOException
 	 * @throws S8FlowException 
 	 */
-	public abstract void run(NeBranch branch, S8AsyncFlow flow, ByteInflow inflow, S8FrontFunction function) throws IOException, S8FlowException;
+	public abstract void run(NeBranch branch, S8SyncFlow flow, ByteInflow inflow, S8FrontFunction function) throws IOException, S8FlowException;
 
 
 
