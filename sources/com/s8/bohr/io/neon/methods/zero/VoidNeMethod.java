@@ -9,8 +9,8 @@ import com.s8.bohr.io.neon.methods.NeMethod;
 import com.s8.meta.api.bytes.ByteInflow;
 import com.s8.meta.api.flow.S8SyncFlow;
 import com.s8.meta.api.flow.S8FlowException;
-import com.s8.meta.api.front.functions.S8FrontFunction;
-import com.s8.meta.api.front.functions.none.S8FrontFunction_Void;
+import com.s8.meta.api.front.functions.FrontFunction;
+import com.s8.meta.api.front.functions.none.VoidFrontFunction;
 
 /**
  * 
@@ -46,8 +46,8 @@ public class VoidNeMethod extends NeMethod {
 
 
 	@Override
-	public void run(NeBranch branch, S8SyncFlow flow, ByteInflow inflow, S8FrontFunction function) throws IOException, S8FlowException {
-		((S8FrontFunction_Void) function).run(flow);
+	public void run(NeBranch branch, S8SyncFlow flow, ByteInflow inflow, FrontFunction function) throws IOException, S8FlowException {
+		((VoidFrontFunction) function).run(flow);
 	}
 
 }

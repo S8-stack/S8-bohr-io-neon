@@ -9,8 +9,8 @@ import com.s8.bohr.io.neon.methods.NeMethod;
 import com.s8.meta.api.bytes.ByteInflow;
 import com.s8.meta.api.flow.S8SyncFlow;
 import com.s8.meta.api.flow.S8FlowException;
-import com.s8.meta.api.front.functions.S8FrontFunction;
-import com.s8.meta.api.front.functions.primitives.S8FrontFunction_Bool8;
+import com.s8.meta.api.front.functions.FrontFunction;
+import com.s8.meta.api.front.functions.primitives.Bool8FrontFunction;
 
 /**
  * 
@@ -38,9 +38,9 @@ public class Bool8NeMethod extends NeMethod {
 
 
 	@Override
-	public void run(NeBranch branch, S8SyncFlow flow, ByteInflow inflow, S8FrontFunction function) throws IOException, S8FlowException {
+	public void run(NeBranch branch, S8SyncFlow flow, ByteInflow inflow, FrontFunction function) throws IOException, S8FlowException {
 		boolean arg = inflow.getBool8();
 		//if(function.getSignature() != getSignature()) { throw new IOException("Wrong signature"); }
-		((S8FrontFunction_Bool8) function).run(flow, arg);
+		((Bool8FrontFunction) function).run(flow, arg);
 	}
 }

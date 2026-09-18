@@ -9,7 +9,7 @@ import com.s8.meta.api.bytes.ByteInflow;
 import com.s8.meta.api.flow.S8SyncFlow;
 import com.s8.meta.api.flow.S8FlowException;
 import com.s8.meta.api.flow.delivery.S8WebResourceGenerator;
-import com.s8.meta.api.front.functions.S8FrontFunction;
+import com.s8.meta.api.front.functions.FrontFunction;
 
 
 
@@ -90,7 +90,9 @@ public class NeInbound {
 		
 		String index = inflow.getStringUTF8();
 		NeVertex vertex = branch.vertices.get(index);
-		if(vertex == null) { throw new IOException("No Object for index = "+index); }
+		if(vertex == null) { 
+			throw new IOException("No Object for index = "+index);
+		}
 		
 		int code = inflow.getUInt8();
 		NeMethod method = vertex.getPrototype().methods.getMethod(code);
@@ -98,7 +100,7 @@ public class NeInbound {
 		
 		int ordinal = method.ordinal;
 		
-		S8FrontFunction function = vertex.inbound.getFunction(ordinal);
+		FrontFunction function = vertex.inbound.getFunction(ordinal);
 		if(function == null) { throw new IOException("Missing func @ code = "+code+", for index = "+index); }
 		
 		/* run function */

@@ -11,8 +11,8 @@ import com.s8.meta.api.flow.S8SyncFlow;
 import com.s8.meta.api.flow.S8FlowException;
 import com.s8.meta.api.front.S8FrontObject;
 import com.s8.meta.api.front.S8FrontVertex;
-import com.s8.meta.api.front.functions.S8FrontFunction;
-import com.s8.meta.api.front.functions.objects.S8FrontFunction_Object;
+import com.s8.meta.api.front.functions.FrontFunction;
+import com.s8.meta.api.front.functions.objects.ObjectFrontFunction;
 
 /**
  * 
@@ -44,10 +44,10 @@ public class ObjectNeMethod<T extends S8FrontObject> extends NeMethod {
 
 	@SuppressWarnings("unchecked")
 	@Override
-	public void run(NeBranch branch, S8SyncFlow flow, ByteInflow inflow, S8FrontFunction function) throws IOException, S8FlowException {
+	public void run(NeBranch branch, S8SyncFlow flow, ByteInflow inflow, FrontFunction function) throws IOException, S8FlowException {
 		String index = inflow.getStringUTF8();
 		S8FrontVertex arg = index != null ? branch.getVertex(index) : null;
 		T object = (T) arg.getAttachedObject();
-		((S8FrontFunction_Object<T>) function).run(flow, object);
+		((ObjectFrontFunction<T>) function).run(flow, object);
 	}
 }

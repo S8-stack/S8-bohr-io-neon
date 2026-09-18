@@ -12,8 +12,8 @@ import com.s8.meta.api.bytes.ByteInflow;
 import com.s8.meta.api.flow.S8SyncFlow;
 import com.s8.meta.api.flow.S8FlowException;
 import com.s8.meta.api.front.S8FrontObject;
-import com.s8.meta.api.front.functions.S8FrontFunction;
-import com.s8.meta.api.front.functions.objects.S8FrontFunction_ObjectsList;
+import com.s8.meta.api.front.functions.FrontFunction;
+import com.s8.meta.api.front.functions.objects.ObjectsListFrontFunction;
 
 /**
  * 
@@ -46,7 +46,7 @@ public class ListNeMethod<T extends S8FrontObject> extends NeMethod {
 
 	@SuppressWarnings("unchecked")
 	@Override
-	public void run(NeBranch branch, S8SyncFlow flow, ByteInflow inflow, S8FrontFunction function) throws IOException, S8FlowException {
+	public void run(NeBranch branch, S8SyncFlow flow, ByteInflow inflow, FrontFunction function) throws IOException, S8FlowException {
 		List<T> list = null;
 		int length = (int) inflow.getUInt7x();
 		if(length >= 0) {
@@ -56,6 +56,6 @@ public class ListNeMethod<T extends S8FrontObject> extends NeMethod {
 				list.add(index != null ? (T) branch.getObject(index) : null);
 			}	
 		}
-		((S8FrontFunction_ObjectsList<T>) function).run(flow, list);	
+		((ObjectsListFrontFunction<T>) function).run(flow, list);	
 	}
 }

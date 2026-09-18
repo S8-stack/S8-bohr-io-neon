@@ -22,29 +22,29 @@ import com.s8.bohr.io.neon.methods.primitives.UInt8NeMethod;
 import com.s8.bohr.io.neon.methods.zero.VoidNeMethod;
 import com.s8.meta.api.front.S8FrontObject;
 import com.s8.meta.api.front.S8FrontVertexInbound;
-import com.s8.meta.api.front.functions.S8FrontFunction;
-import com.s8.meta.api.front.functions.arrays.S8FrontFunction_Bool8Array;
-import com.s8.meta.api.front.functions.arrays.S8FrontFunction_Float32Array;
-import com.s8.meta.api.front.functions.arrays.S8FrontFunction_Float64Array;
-import com.s8.meta.api.front.functions.arrays.S8FrontFunction_StringUTF8Array;
-import com.s8.meta.api.front.functions.arrays.S8FrontFunction_UInt16Array;
-import com.s8.meta.api.front.functions.arrays.S8FrontFunction_UInt32Array;
-import com.s8.meta.api.front.functions.arrays.S8FrontFunction_UInt64Array;
-import com.s8.meta.api.front.functions.arrays.S8FrontFunction_UInt8Array;
-import com.s8.meta.api.front.functions.none.S8FrontFunction_Void;
-import com.s8.meta.api.front.functions.objects.S8FrontFunction_Object;
-import com.s8.meta.api.front.functions.primitives.S8FrontFunction_Bool8;
-import com.s8.meta.api.front.functions.primitives.S8FrontFunction_Float32;
-import com.s8.meta.api.front.functions.primitives.S8FrontFunction_Float64;
-import com.s8.meta.api.front.functions.primitives.S8FrontFunction_Int16;
-import com.s8.meta.api.front.functions.primitives.S8FrontFunction_Int32;
-import com.s8.meta.api.front.functions.primitives.S8FrontFunction_Int64;
-import com.s8.meta.api.front.functions.primitives.S8FrontFunction_Int8;
-import com.s8.meta.api.front.functions.primitives.S8FrontFunction_StringUTF8;
-import com.s8.meta.api.front.functions.primitives.S8FrontFunction_UInt16;
-import com.s8.meta.api.front.functions.primitives.S8FrontFunction_UInt32;
-import com.s8.meta.api.front.functions.primitives.S8FrontFunction_UInt64;
-import com.s8.meta.api.front.functions.primitives.S8FrontFunction_UInt8;
+import com.s8.meta.api.front.functions.FrontFunction;
+import com.s8.meta.api.front.functions.arrays.Bool8ArrayFrontFunction;
+import com.s8.meta.api.front.functions.arrays.Float32ArrayFrontFunction;
+import com.s8.meta.api.front.functions.arrays.Float64ArrayFrontFunction;
+import com.s8.meta.api.front.functions.arrays.StringUTF8ArrayFrontFunction;
+import com.s8.meta.api.front.functions.arrays.UInt16ArrayFrontFunction;
+import com.s8.meta.api.front.functions.arrays.UInt32ArrayFrontFunction;
+import com.s8.meta.api.front.functions.arrays.UInt64ArrayFrontFunction;
+import com.s8.meta.api.front.functions.arrays.UInt8ArrayFrontFunction;
+import com.s8.meta.api.front.functions.none.VoidFrontFunction;
+import com.s8.meta.api.front.functions.objects.ObjectFrontFunction;
+import com.s8.meta.api.front.functions.primitives.Bool8FrontFunction;
+import com.s8.meta.api.front.functions.primitives.Float32FrontFunction;
+import com.s8.meta.api.front.functions.primitives.Float64FrontFunction;
+import com.s8.meta.api.front.functions.primitives.Int16FrontFunction;
+import com.s8.meta.api.front.functions.primitives.Int32FrontFunction;
+import com.s8.meta.api.front.functions.primitives.Int64FrontFunction;
+import com.s8.meta.api.front.functions.primitives.Int8FrontFunction;
+import com.s8.meta.api.front.functions.primitives.StringUTF8FrontFunction;
+import com.s8.meta.api.front.functions.primitives.UInt16FrontFunction;
+import com.s8.meta.api.front.functions.primitives.UInt32FrontFunction;
+import com.s8.meta.api.front.functions.primitives.UInt64FrontFunction;
+import com.s8.meta.api.front.functions.primitives.UInt8FrontFunction;
 
 
 /**
@@ -62,7 +62,7 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 
 	public final NeObjectTypeMethodsBlock prototype;
 	
-	private S8FrontFunction[] functions;
+	private FrontFunction[] functions;
 
 
 	/**
@@ -77,7 +77,7 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 		this.vertex = vertex;
 		this.prototype = prototype;
 
-		functions = new S8FrontFunction[4];
+		functions = new FrontFunction[4];
 	}
 
 
@@ -92,7 +92,7 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 		int ordinal = method.ordinal;
 		while(ordinal >= functions.length) {
 			int n = functions.length;
-			S8FrontFunction[] extendedFunctions = new S8FrontFunction[2 * n];
+			FrontFunction[] extendedFunctions = new FrontFunction[2 * n];
 			for(int i = 0; i < n; i++) { extendedFunctions[i] = functions[i]; }
 			functions = extendedFunctions;
 		}
@@ -102,14 +102,14 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 	
 	
 
-	public S8FrontFunction getFunction(int ordinal) {
+	public FrontFunction getFunction(int ordinal) {
 		return functions[ordinal];
 	}
 	
 	
 	
 	@Override
-	public void setVoidMethod(String name, S8FrontFunction_Void function) {
+	public void setVoidMethod(String name, VoidFrontFunction function) {
 
 		/* retrieve (or define if first time) method runner */
 		VoidNeMethod method = prototype.getVoidMethod(name);
@@ -123,7 +123,7 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 
 
 	@Override
-	public void setBool8Method(String name, S8FrontFunction_Bool8 function) {
+	public void setBool8Method(String name, Bool8FrontFunction function) {
 
 		/* retrieve (or define if first time) method runner */
 		Bool8NeMethod method = prototype.getBool8Method(name);
@@ -133,7 +133,7 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 
 
 	@Override
-	public void setBool8ArrayMethod(String name, S8FrontFunction_Bool8Array function) {
+	public void setBool8ArrayMethod(String name, Bool8ArrayFrontFunction function) {
 		
 		/* retrieve (or define if first time) method runner */
 		Bool8ArrayNeMethod methodRunner = prototype.getBool8ArrayMethod(name);
@@ -143,7 +143,7 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 	
 	
 	@Override
-	public void setUInt8Method(String name, S8FrontFunction_UInt8 function) {
+	public void setUInt8Method(String name, UInt8FrontFunction function) {
 		
 		/* retrieve (or define if first time) method runner */
 		UInt8NeMethod method = prototype.getUInt8Method(name);
@@ -153,7 +153,7 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 	
 	
 	@Override
-	public void setUInt8ArrayMethod(String name, S8FrontFunction_UInt8Array function) {
+	public void setUInt8ArrayMethod(String name, UInt8ArrayFrontFunction function) {
 		
 		/* retrieve (or define if first time) method runner */
 		UInt8NeMethod method = prototype.getUInt8Method(name);
@@ -163,7 +163,7 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 
 	
 	@Override
-	public void setUInt16Method(String name, S8FrontFunction_UInt16 function) {
+	public void setUInt16Method(String name, UInt16FrontFunction function) {
 		
 		/* retrieve (or define if first time) method runner */
 		UInt16NeMethod method = prototype.getUInt16Method(name);
@@ -172,7 +172,7 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 	}
 	
 	@Override
-	public void setUInt16ArrayMethod(String name, S8FrontFunction_UInt16Array function) {
+	public void setUInt16ArrayMethod(String name, UInt16ArrayFrontFunction function) {
 		
 		/* retrieve (or define if first time) method runner */
 		UInt16ArrayNeMethod methodRunner = prototype.getUInt16ArrayMethod(name);
@@ -182,7 +182,7 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 
 	
 	@Override
-	public void setUInt32Method(String name, S8FrontFunction_UInt32 function) {
+	public void setUInt32Method(String name, UInt32FrontFunction function) {
 		
 		/* retrieve (or define if first time) method runner */
 		UInt32NeMethod method = prototype.getUInt32Method(name);
@@ -191,7 +191,7 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 	}
 	
 	@Override
-	public void setUInt32ArrayMethod(String name, S8FrontFunction_UInt32Array function) {
+	public void setUInt32ArrayMethod(String name, UInt32ArrayFrontFunction function) {
 		
 		/* retrieve (or define if first time) method runner */
 		UInt16ArrayNeMethod methodRunner = prototype.getUInt16ArrayMethod(name);
@@ -203,7 +203,7 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 	
 	
 	@Override
-	public void setUInt64Method(String name, S8FrontFunction_UInt64 function) {
+	public void setUInt64Method(String name, UInt64FrontFunction function) {
 		
 		/* retrieve (or define if first time) method runner */
 		UInt64NeMethod method = prototype.getUInt64Method(name);
@@ -213,7 +213,7 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 	
 	
 	@Override
-	public void setUInt64ArrayMethod(String name, S8FrontFunction_UInt64Array function) {
+	public void setUInt64ArrayMethod(String name, UInt64ArrayFrontFunction function) {
 		
 		/* retrieve (or define if first time) method runner */
 		UInt16ArrayNeMethod methodRunner = prototype.getUInt16ArrayMethod(name);
@@ -224,7 +224,7 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 	
 
 	@Override
-	public void setInt8Method(String name, S8FrontFunction_Int8 function) {
+	public void setInt8Method(String name, Int8FrontFunction function) {
 		
 		/* retrieve (or define if first time) method runner */
 		Int8NeMethod method = prototype.getInt8Method(name);
@@ -234,7 +234,7 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 	
 	
 	@Override
-	public void setInt16Method(String name, S8FrontFunction_Int16 function) {
+	public void setInt16Method(String name, Int16FrontFunction function) {
 		
 		/* retrieve (or define if first time) method runner */
 		Int16NeMethod method = prototype.getInt16Method(name);
@@ -244,7 +244,7 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 
 
 	@Override
-	public void setInt32Method(String name, S8FrontFunction_Int32 function) {
+	public void setInt32Method(String name, Int32FrontFunction function) {
 		
 		/* retrieve (or define if first time) method runner */
 		Int32NeMethod method = prototype.getInt32Method(name);
@@ -254,7 +254,7 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 	
 	
 	@Override
-	public void setInt64Method(String name, S8FrontFunction_Int64 function) {
+	public void setInt64Method(String name, Int64FrontFunction function) {
 		
 		/* retrieve (or define if first time) method runner */
 		Int64NeMethod method = prototype.getInt64Method(name);
@@ -265,7 +265,7 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 
 
 	@Override
-	public void setFloat32Method(String name, S8FrontFunction_Float32 function) {
+	public void setFloat32Method(String name, Float32FrontFunction function) {
 		
 		/* retrieve (or define if first time) method runner */
 		Float32NeMethod method = prototype.getFloat32Method(name);
@@ -274,7 +274,7 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 	}
 	
 	@Override
-	public void setFloat32ArrayMethod(String name, S8FrontFunction_Float32Array function) {
+	public void setFloat32ArrayMethod(String name, Float32ArrayFrontFunction function) {
 		
 		/* retrieve (or define if first time) method runner */
 		Float32ArrayNeMethod method = prototype.getFloat32ArrayMethod(name);
@@ -284,7 +284,7 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 
 	
 	@Override
-	public void setFloat64Method(String name, S8FrontFunction_Float64 function) {
+	public void setFloat64Method(String name, Float64FrontFunction function) {
 		
 		/* retrieve (or define if first time) method runner */
 		Float64NeMethod method = prototype.getFloat64Method(name);
@@ -294,7 +294,7 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 	
 	
 	@Override
-	public void setFloat64ArrayMethod(String name, S8FrontFunction_Float64Array function) {
+	public void setFloat64ArrayMethod(String name, Float64ArrayFrontFunction function) {
 		
 		/* retrieve (or define if first time) method runner */
 		Float64ArrayNeMethod method = prototype.getFloat64ArrayMethod(name);
@@ -303,7 +303,7 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 	}
 
 	@Override
-	public void setStringUTF8Method(String name, S8FrontFunction_StringUTF8 function) {
+	public void setStringUTF8Method(String name, StringUTF8FrontFunction function) {
 		
 		/* retrieve (or define if first time) method runner */
 		StringUTF8NeMethod method = prototype.getStringUTF8NeMethod(name);
@@ -314,7 +314,7 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 	
 	
 	@Override
-	public void setStringUTF8ArrayMethod(String name, S8FrontFunction_StringUTF8Array function) {
+	public void setStringUTF8ArrayMethod(String name, StringUTF8ArrayFrontFunction function) {
 		
 		/* retrieve (or define if first time) method runner */
 		StringUTF8ArrayNeMethod method = prototype.getStringUTF8ArrayMethod(name);
@@ -326,7 +326,7 @@ public class NeVertexInbound implements S8FrontVertexInbound {
 
 
 	@Override
-	public <T extends S8FrontObject> void setObjectMethod(String name, S8FrontFunction_Object<T> function) {
+	public <T extends S8FrontObject> void setObjectMethod(String name, ObjectFrontFunction<T> function) {
 		/* retrieve (or define if first time) method runner */
 		 @SuppressWarnings("unchecked")
 		ObjectNeMethod<T> method = (ObjectNeMethod<T>) prototype.getObjectMethod(name);

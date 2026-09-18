@@ -9,8 +9,8 @@ import com.s8.bohr.io.neon.methods.NeMethod;
 import com.s8.meta.api.bytes.ByteInflow;
 import com.s8.meta.api.flow.S8SyncFlow;
 import com.s8.meta.api.flow.S8FlowException;
-import com.s8.meta.api.front.functions.S8FrontFunction;
-import com.s8.meta.api.front.functions.arrays.S8FrontFunction_UInt8Array;
+import com.s8.meta.api.front.functions.FrontFunction;
+import com.s8.meta.api.front.functions.arrays.UInt8ArrayFrontFunction;
 
 /**
  * 
@@ -37,13 +37,13 @@ public class Int8ArrayNeMethodRunner extends NeMethod {
 
 
 	@Override
-	public void run(NeBranch branch, S8SyncFlow flow, ByteInflow inflow, S8FrontFunction function) throws IOException, S8FlowException {
+	public void run(NeBranch branch, S8SyncFlow flow, ByteInflow inflow, FrontFunction function) throws IOException, S8FlowException {
 		int[] arg = null;
 		int length = (int) inflow.getUInt7x();
 		if(length >= 0) {
 			arg = new int[length];
 			for(int i=0; i<length; i++) { arg[i] = inflow.getInt8(); }
 		}
-		((S8FrontFunction_UInt8Array) function).run(flow, arg);
+		((UInt8ArrayFrontFunction) function).run(flow, arg);
 	}
 }
