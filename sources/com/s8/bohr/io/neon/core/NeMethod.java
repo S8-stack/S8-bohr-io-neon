@@ -1,6 +1,6 @@
 package com.s8.bohr.io.neon.core;
 
-import com.s8.meta.api.front.functions.FrontFunction;
+import com.s8.api.front.functions.FrontFunction;
 
 /**
  * 

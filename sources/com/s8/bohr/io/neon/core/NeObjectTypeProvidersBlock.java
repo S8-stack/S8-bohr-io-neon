@@ -4,9 +4,9 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.s8.api.bytes.ByteInflow;
 import com.s8.bohr.io.neon.providers.NeProvider;
 import com.s8.bohr.io.neon.providers.RawNeProvider;
-import com.s8.meta.api.bytes.ByteInflow;
 
 
 

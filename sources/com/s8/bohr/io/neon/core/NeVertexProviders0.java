@@ -1,9 +1,9 @@
 package com.s8.bohr.io.neon.core;
 
+import com.s8.api.flow.delivery.S8WebResourceGenerator;
+import com.s8.api.front.S8FrontVertexProviders;
 import com.s8.bohr.io.neon.providers.NeProvider;
 import com.s8.bohr.io.neon.providers.RawNeProvider;
-import com.s8.meta.api.flow.delivery.S8WebResourceGenerator;
-import com.s8.meta.api.front.S8FrontVertexProviders;
 
 
 /**

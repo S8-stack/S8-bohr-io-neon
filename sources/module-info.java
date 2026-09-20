@@ -1,6 +1,6 @@
 
+import com.s8.api.meta.S8ModuleDescriptor;
 import com.s8.bohr.io.neon.S8BohrNeon;
-import com.s8.meta.env.modular.S8ModuleDescriptor;
 
 /**
  * @author pierreconvert
@@ -39,8 +39,7 @@ module com.s8.bohr.io.neon {
 	/* </neon> */
 
 
-	requires transitive com.s8.meta.env;
-	requires transitive com.s8.meta.api;
+	requires transitive com.s8.api;
 	requires transitive com.s8.bohr.atom;
 	requires transitive com.s8.base.io.bytes;
 

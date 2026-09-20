@@ -3,11 +3,11 @@ package com.s8.bohr.io.neon.core;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.s8.api.front.S8FrontObject;
+import com.s8.api.front.S8FrontSession;
+import com.s8.api.front.S8FrontVertex;
+import com.s8.api.serial.S8SerialPrototype;
 import com.s8.base.io.bytes.base64.Base64Composer;
-import com.s8.meta.api.front.S8FrontObject;
-import com.s8.meta.api.front.S8FrontSession;
-import com.s8.meta.api.front.S8FrontVertex;
-import com.s8.meta.api.serial.S8SerialPrototype;
 
 /**
  * 

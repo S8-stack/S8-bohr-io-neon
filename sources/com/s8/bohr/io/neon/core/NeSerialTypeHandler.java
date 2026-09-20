@@ -2,9 +2,9 @@ package com.s8.bohr.io.neon.core;
 
 import java.io.IOException;
 
+import com.s8.api.bytes.ByteOutflow;
+import com.s8.api.serial.S8SerialPrototype;
 import com.s8.bohr.atom.protocol.BOHR_Keywords;
-import com.s8.meta.api.bytes.ByteOutflow;
-import com.s8.meta.api.serial.S8SerialPrototype;
 
 
 

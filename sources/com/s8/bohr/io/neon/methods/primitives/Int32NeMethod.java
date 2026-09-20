@@ -2,15 +2,15 @@ package com.s8.bohr.io.neon.methods.primitives;
 
 import java.io.IOException;
 
+import com.s8.api.bytes.ByteInflow;
+import com.s8.api.flow.S8FlowException;
+import com.s8.api.flow.S8SyncFlow;
+import com.s8.api.front.functions.FrontFunction;
+import com.s8.api.front.functions.primitives.Int32FrontFunction;
 import com.s8.bohr.atom.protocol.BOHR_Types;
 import com.s8.bohr.io.neon.core.NeBranch;
 import com.s8.bohr.io.neon.core.NeObjectTypeMethodsBlock;
 import com.s8.bohr.io.neon.methods.NeMethod;
-import com.s8.meta.api.bytes.ByteInflow;
-import com.s8.meta.api.flow.S8SyncFlow;
-import com.s8.meta.api.flow.S8FlowException;
-import com.s8.meta.api.front.functions.FrontFunction;
-import com.s8.meta.api.front.functions.primitives.Int32FrontFunction;
 
 
 /**

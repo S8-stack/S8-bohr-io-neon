@@ -2,10 +2,10 @@ package com.s8.bohr.io.neon.providers;
 
 import java.io.IOException;
 
+import com.s8.api.flow.S8FlowException;
+import com.s8.api.flow.S8SyncFlow;
+import com.s8.api.flow.delivery.S8WebResourceGenerator;
 import com.s8.bohr.io.neon.core.NeObjectTypeProvidersBlock;
-import com.s8.meta.api.flow.S8SyncFlow;
-import com.s8.meta.api.flow.S8FlowException;
-import com.s8.meta.api.flow.delivery.S8WebResourceGenerator;
 
 /**
  * 

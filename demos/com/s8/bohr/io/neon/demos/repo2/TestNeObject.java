@@ -1,7 +1,7 @@
 package com.s8.bohr.io.neon.demos.repo2;
 
+import com.s8.api.front.S8FrontObject;
 import com.s8.bohr.io.neon.core.NeBranch;
-import com.s8.meta.api.front.S8FrontObject;
 
 
 /**
